@@ -4,19 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About Dan-Mihai Tudor</title>
-    <meta name="description" content="How Dan-Mihai Tudor became a full-stack developer: school in Tecuci, Computer Science in Bucharest, two internships and WebitFactory.">
+    <meta name="description" content="How Dan-Mihai Tudor became a full-stack developer: school in Tecuci, Computer Science in Bucharest, two internships and WebitFactory. Also football, games, comedies, beats and Italian.">
     <meta name="theme-color" content="#f4f7fb">
     <link rel="canonical" href="https://tudorinho.github.io/dan-mihai-tudor/about-me/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="About Dan-Mihai Tudor">
-    <meta property="og:description" content="How Dan-Mihai Tudor became a full-stack developer: school in Tecuci, Computer Science in Bucharest, two internships and WebitFactory.">
+    <meta property="og:description" content="How Dan-Mihai Tudor became a full-stack developer: school in Tecuci, Computer Science in Bucharest, two internships and WebitFactory. Also football, games, comedies, beats and Italian.">
     <meta property="og:url" content="https://tudorinho.github.io/dan-mihai-tudor/about-me/">
     <meta property="og:image" content="https://tudorinho.github.io/dan-mihai-tudor/assets/preview.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=3403e348">
+    <link rel="stylesheet" href="../style.css?v=af516792">
+    <link rel="stylesheet" href="../hobbies.css?v=556ba454">
     <script src="../script.js?v=342ead0b" defer></script>
+    <script src="../hobbies.js?v=e3c1cd0e" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -37,16 +39,19 @@
             <div class="about-intro">
                 <h1 class="page-title" id="about-title">About me</h1>
                 <p class="page-intro">I am Dan, a full-stack developer in Bucharest. I went to school in Tecuci, studied Computer Science here and have been building web applications with Laravel since 2023.</p>
+                <p class="about-jump"><a href="#journey-title">How I got here</a> <a href="#hobbies">My hobbies</a></p>
             </div>
             <div class="about-photo">
                 <img src="../assets/dan-tudor.webp" width="1152" height="2048" alt="Dan in a light blue shirt, in front of a wrought-iron gate in Rome">
             </div>
         </section>
 
-        <section class="section" aria-labelledby="journey-title">
-            <h2 id="journey-title">How I got here</h2>
+        <section class="section path-so-far" aria-labelledby="journey-title">
+            <div class="path-head">
+                <h2 id="journey-title">How I got here</h2>
+            </div>
             <ol class="journey">
-                <li>
+                <li data-year="2013">
                     <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
                     <p class="step-when">2013 to 2021</p>
                     <div class="step">
@@ -55,7 +60,7 @@
                         <p>Eight years of school in Tecuci, before university in Bucharest.</p>
                     </div>
                 </li>
-                <li>
+                <li data-year="2021">
                     <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
                     <p class="step-when">2021 to 2024</p>
                     <div class="step">
@@ -66,7 +71,7 @@
                         <p class="more"><a href="../projects/#university">Projects from university</a></p>
                     </div>
                 </li>
-                <li>
+                <li data-year="2023">
                     <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
                     <p class="step-when">December 2023 to January 2024</p>
                     <div class="step">
@@ -75,7 +80,7 @@
                         <p>My first internship. Just before it, I practised Laravel by building a small tutoring site of my own, with ads, teacher profiles, reviews and a chat.</p>
                     </div>
                 </li>
-                <li>
+                <li data-year="2024">
                     <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
                     <p class="step-when">February to March 2024</p>
                     <div class="step">
@@ -84,7 +89,7 @@
                         <p>I worked on the company’s internal application, which covers projects, leave, documents and more.</p>
                     </div>
                 </li>
-                <li>
+                <li data-year="2024">
                     <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
                     <p class="step-when">July 2024 to present</p>
                     <div class="step">
@@ -94,7 +99,7 @@
                         <p class="more"><a href="../projects/#work">Projects at WebitFactory</a></p>
                     </div>
                 </li>
-                <li>
+                <li data-year="2026">
                     <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
                     <p class="step-when">September 2026 to present</p>
                     <div class="step">
@@ -106,17 +111,112 @@
             </ol>
         </section>
 
-        <section class="toolbox" aria-labelledby="else-title">
-            <div class="section">
-                <h2 id="else-title">Everything else</h2>
-                <div>
-                    <dl class="facts">
-                        <div><dt>Away from work</dt><dd>Football, films, books, games, music and driving.</dd></div>
-                        <div><dt>Languages</dt><dd>Romanian is my first language and I am fluent in English. I know some Spanish and French.</dd></div>
-                    </dl>
-                    <p class="more"><a href="../cv/">The short version is in my CV</a></p>
-                </div>
+        <section class="hobbies" id="hobbies" aria-labelledby="hobbies-title">
+            <div class="hobbies-intro">
+                <h2 id="hobbies-title">My hobbies</h2>
+                <p>Away from work you will find me with <a href="#football">football</a>, <a href="#games">games</a>, <a href="#films">comedies</a>, <a href="#beats">beats</a> and a bit of <a href="#italian">Italian</a>.</p>
             </div>
+
+            <article class="football" id="football" aria-labelledby="football-title">
+                <div class="football-text">
+                    <h3 id="football-title">Barcelona since I was a kid</h3>
+                    <p>I have been a Barcelona fan since I was little, and Messi is my favourite player.</p>
+                    <p>I even made a football game: <a href="https://tudorinho.github.io/guess-the-football-player/" target="_blank" rel="noopener">Guess the Football Player</a>.</p>
+                    <button class="hobby-button" type="button" data-run hidden>Watch the run again</button>
+                </div>
+                <svg class="pitch" viewBox="0 0 800 760" role="img" aria-label="A football pitch seen from above: number 10 dribbles past four defenders from the right wing and scores">
+                    <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3">
+                        <path d="M20 720V60h760v660zM190 60v190h420V60M290 60v70h220V60M310 250a100 100 0 0 0 180 0M290 720a110 110 0 0 1 220 0"/>
+                        <circle cx="400" cy="185" r="3"/>
+                    </g>
+                    <g class="net" fill="none" stroke="#fff" stroke-width="2"><path stroke-width="5" d="M330 60V18h140v42"/><path stroke-opacity=".6" d="M350 60V18M370 60V18M390 60V18M410 60V18M430 60V18M450 60V18M330 32h140M330 46h140"/></g>
+                    <path class="shot" fill="none" d="M410 312C330 262 316 150 356 36"/>
+                    <path class="run" fill="none" d="M690 700C735 630 640 600 655 525S745 440 668 395 545 440 530 365 480 285 410 312"/>
+                    <g class="defenders"><circle cx="622" cy="622" r="19"/><circle cx="728" cy="512" r="19"/><circle cx="600" cy="462" r="19"/><circle cx="478" cy="372" r="19"/></g>
+                    <circle class="keeper" cx="412" cy="84" r="19"/>
+                    <circle class="ball" cx="356" cy="36" r="9"/>
+                    <g class="ten" transform="translate(410 312)"><circle r="27"/><text y="10" text-anchor="middle">10</text></g>
+                </svg>
+            </article>
+
+            <article class="games" id="games" aria-labelledby="games-title" data-game="west">
+                <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="sky-west" x2="0" y2="1"><stop stop-color="#4a0f14"/><stop offset=".45" stop-color="#b52a1c"/><stop offset=".75" stop-color="#ee6f2d"/><stop offset="1" stop-color="#ffc46a"/></linearGradient>
+                        <linearGradient id="sky-coast" x2="0" y2="1"><stop stop-color="#2a1160"/><stop offset=".4" stop-color="#8a2f9e"/><stop offset=".68" stop-color="#f9568f"/><stop offset=".85" stop-color="#ffab6e"/></linearGradient>
+                        <linearGradient id="sky-island" x2="0" y2="1"><stop stop-color="#1557c0"/><stop offset=".9" stop-color="#8fdcff"/></linearGradient>
+                        <pattern id="windows" width="18" height="24" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="7" height="10" fill="#ffcf70"/></pattern>
+                        <path id="leaf" d="M0 0C28-34 92-44 142 8 98-14 48-12 0 6z"/>
+                    </defs>
+                    <rect class="sky sky-west" width="1440" height="640" fill="url(#sky-west)"/>
+                    <rect class="sky sky-coast" width="1440" height="640" fill="url(#sky-coast)"/>
+                    <rect class="sky sky-island" width="1440" height="640" fill="url(#sky-island)"/>
+                    <circle class="sun" r="100"/>
+                    <g class="world world-west">
+                        <path class="layer" fill="#96301f" d="M0 470h90l20-70 140-5 25 75 145 5 25-115 25-10 130 2 22 20 18 103 260 3 30-58 110-5 20 63h120l20-148 130-5 22 155h88v160H0z"/>
+                        <g class="layer" fill="#5c1713"><path d="M0 528h1440v112H0z"/><g transform="translate(0 530)"><g class="train"><path d="M0 -6v-44h26v16h34v-20h10v20h12l8 22v6z"/><circle cx="16" cy="-4" r="8"/><circle cx="44" cy="-4" r="8"/><circle cx="70" cy="-4" r="7"/><path d="M-280 -34h62v28h-62z"/><circle cx="-266" cy="-4" r="6"/><circle cx="-232" cy="-4" r="6"/><path d="M-210 -34h62v28h-62z"/><circle cx="-196" cy="-4" r="6"/><circle cx="-162" cy="-4" r="6"/><path d="M-140 -34h62v28h-62z"/><circle cx="-126" cy="-4" r="6"/><circle cx="-92" cy="-4" r="6"/><path d="M-70 -34h62v28h-62z"/><circle cx="-56" cy="-4" r="6"/><circle cx="-22" cy="-4" r="6"/><g fill="#5c1713" opacity=".5"><circle cx="58" cy="-68" r="9"/><circle cx="38" cy="-80" r="13"/><circle cx="8" cy="-90" r="17"/><circle cx="-32" cy="-98" r="21"/></g></g></g></g>
+                        <g class="layer near"><path d="M0 604c300-44 600-6 800-26s420-14 640 14v48H0z"/><g fill="none" stroke="#1d0908" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(560 592) scale(1.1)" d="M0 6V-84M0-34H-22V-60M0-22H22V-50"/><path transform="translate(1150 582) scale(1.6)" d="M0 6V-84M0-34H-22V-60M0-22H22V-50"/><path transform="translate(210 592) scale(1.5)" d="M0 6V-84M0-34H-22V-60M0-22H22V-50"/><path transform="translate(1010 578) scale(0.7)" d="M0 6V-84M0-34H-22V-60M0-22H22V-50"/></g>
+                            <g transform="translate(812 584) scale(1.35)"><path d="M-36-128c16 11 56 11 72 0-10-5-14-4-19-3-1-22-9-24-17-18-8-6-16-4-17 18-5-1-9-2-19 3z"/><path d="M-10-126h20v16h-20z"/><path d="M-9-113H9c15 4 20 14 22 33l3 33-10 2-4-24 7 57h-54l7-57-4 24-10-2 3-33c2-19 7-29 22-33z"/><path d="M-17-14-19 2h15l3-16zM17-14 19 2H4L1-14z"/></g>
+                        </g>
+                    </g>
+                    <g class="world world-coast">
+                        <g class="layer"><g fill="#55207f"><path d="M0 520v-150h90v150z"/><path d="M96 520v-210h70v210z"/><path d="M172 520v-120h110v120z"/><path d="M300 520v-250h64v250z"/><path d="M372 520v-170h96v170z"/><path d="M474 520v-230h80v230z"/><path d="M560 520v-140h120v140z"/><path d="M690 520v-280h60v280z"/><path d="M756 520v-190h100v190z"/><path d="M862 520v-130h84v130z"/><path d="M952 520v-240h70v240z"/><path d="M1028 520v-160h110v160z"/><path d="M1146 520v-220h76v220z"/><path d="M1228 520v-140h90v140z"/><path d="M1324 520v-200h116v200z"/></g><g fill="url(#windows)"><rect x="12" y="386" width="66" height="110"/><rect x="108" y="326" width="46" height="170"/><rect x="184" y="416" width="86" height="80"/><rect x="312" y="286" width="40" height="210"/><rect x="384" y="366" width="72" height="130"/><rect x="486" y="306" width="56" height="190"/><rect x="572" y="396" width="96" height="100"/><rect x="702" y="256" width="36" height="240"/><rect x="768" y="346" width="76" height="150"/><rect x="874" y="406" width="60" height="90"/><rect x="964" y="296" width="46" height="200"/><rect x="1040" y="376" width="86" height="120"/><rect x="1158" y="316" width="52" height="180"/><rect x="1240" y="396" width="66" height="100"/><rect x="1336" y="336" width="92" height="160"/></g><g fill="none" stroke="#5ff0ea" stroke-width="5"><path d="M96 310h70"/><path d="M372 350h96"/><path d="M690 240h60"/><path d="M952 280h70"/><path d="M1228 380h90"/></g></g>
+                        <g class="layer"><path fill="#7a2a8c" d="M0 518h1440v122H0z"/><g fill="none" stroke="#ffc27a" stroke-width="4" stroke-linecap="round"><path d="M605 530h230"/><path d="M635 540h170"/><path d="M595 550h250"/><path d="M655 560h130"/><path d="M625 570h190"/></g></g>
+                        <g class="layer near"><path d="M0 584h1440v56H0z"/><g transform="translate(500 596) scale(1.15)"><path d="M-9 0C-4-90 4-170 26-250l12 3C18-170 12-90 13 0z"/><g transform="translate(32 -248)"><g class="sway" style="--d: 0s"><use href="#leaf" transform="rotate(-62) scale(1 1)"/><use href="#leaf" transform="rotate(-28) scale(1 1)"/><use href="#leaf" transform="rotate(6) scale(1 1)"/><use href="#leaf" transform="rotate(38) scale(1 1)"/><use href="#leaf" transform="rotate(62) scale(-1 1)"/><use href="#leaf" transform="rotate(28) scale(-1 1)"/><use href="#leaf" transform="rotate(-6) scale(-1 1)"/><use href="#leaf" transform="rotate(-38) scale(-1 1)"/></g></g></g><g transform="translate(1010 596) scale(0.95)"><path d="M-9 0C-4-90 4-170 26-250l12 3C18-170 12-90 13 0z"/><g transform="translate(32 -248)"><g class="sway" style="--d: -2s"><use href="#leaf" transform="rotate(-62) scale(1 1)"/><use href="#leaf" transform="rotate(-28) scale(1 1)"/><use href="#leaf" transform="rotate(6) scale(1 1)"/><use href="#leaf" transform="rotate(38) scale(1 1)"/><use href="#leaf" transform="rotate(62) scale(-1 1)"/><use href="#leaf" transform="rotate(28) scale(-1 1)"/><use href="#leaf" transform="rotate(-6) scale(-1 1)"/><use href="#leaf" transform="rotate(-38) scale(-1 1)"/></g></g></g><g transform="translate(1190 600) scale(1.4)"><path d="M-9 0C-4-90 4-170 26-250l12 3C18-170 12-90 13 0z"/><g transform="translate(32 -248)"><g class="sway" style="--d: -1s"><use href="#leaf" transform="rotate(-62) scale(1 1)"/><use href="#leaf" transform="rotate(-28) scale(1 1)"/><use href="#leaf" transform="rotate(6) scale(1 1)"/><use href="#leaf" transform="rotate(38) scale(1 1)"/><use href="#leaf" transform="rotate(62) scale(-1 1)"/><use href="#leaf" transform="rotate(28) scale(-1 1)"/><use href="#leaf" transform="rotate(-6) scale(-1 1)"/><use href="#leaf" transform="rotate(-38) scale(-1 1)"/></g></g></g><g transform="translate(130 600) scale(1.45)"><path d="M-9 0C-4-90 4-170 26-250l12 3C18-170 12-90 13 0z"/><g transform="translate(32 -248)"><g class="sway" style="--d: -3s"><use href="#leaf" transform="rotate(-62) scale(1 1)"/><use href="#leaf" transform="rotate(-28) scale(1 1)"/><use href="#leaf" transform="rotate(6) scale(1 1)"/><use href="#leaf" transform="rotate(38) scale(1 1)"/><use href="#leaf" transform="rotate(62) scale(-1 1)"/><use href="#leaf" transform="rotate(28) scale(-1 1)"/><use href="#leaf" transform="rotate(-6) scale(-1 1)"/><use href="#leaf" transform="rotate(-38) scale(-1 1)"/></g></g></g><path fill="none" stroke="#ffd98a" stroke-width="4" stroke-dasharray="46 40" d="M0 624h1440"/>
+                            <g transform="translate(0 612)"><g class="car"><path fill="#ff4f8b" d="M-92-12c0-14 8-20 26-22l26-3 24-20h40l5 20 40 5c14 2 20 8 20 20z"/><path fill="#2a1160" d="M-30-37l17-14h8v14zM1-37v-14h16l4 14z"/><circle cx="-56" cy="-10" r="14" fill="#120720"/><circle cx="52" cy="-10" r="14" fill="#120720"/><circle cx="-56" cy="-10" r="6" fill="#d9e1f1"/><circle cx="52" cy="-10" r="6" fill="#d9e1f1"/><path fill="#fff3b8" d="M80-26h10v8H80z"/></g></g>
+                        </g>
+                    </g>
+                    <g class="world world-island">
+                        <g class="layer" fill="#fff"><g transform="translate(260 250) scale(1)"><path class="drift" style="--t: 34s" d="M-90 20a30 30 0 0 1 8-58 46 46 0 0 1 84-18 36 36 0 0 1 60 22 28 28 0 0 1 14 54z"/></g><g transform="translate(1010 300) scale(0.8)"><path class="drift" style="--t: 46s" d="M-90 20a30 30 0 0 1 8-58 46 46 0 0 1 84-18 36 36 0 0 1 60 22 28 28 0 0 1 14 54z"/></g><g transform="translate(1240 190) scale(1.2)"><path class="drift" style="--t: 40s" d="M-90 20a30 30 0 0 1 8-58 46 46 0 0 1 84-18 36 36 0 0 1 60 22 28 28 0 0 1 14 54z"/></g><g transform="translate(560 340) scale(0.6)"><path class="drift" style="--t: 52s" d="M-90 20a30 30 0 0 1 8-58 46 46 0 0 1 84-18 36 36 0 0 1 60 22 28 28 0 0 1 14 54z"/></g></g>
+                        <g class="layer"><g transform="translate(770 396) scale(.82)"><g class="bus"><g fill="none" stroke="#123a7a" stroke-width="3"><path d="M-46-96-52-8M46-96 52-8M-16-88-20-8M16-88 20-8"/></g><path fill="#f4f7fb" d="M0-230c56 0 88 38 88 76 0 34-34 56-46 68h-84c-12-12-46-34-46-68 0-38 32-76 88-76z"/><path fill="#2f6fe4" d="M0-230c22 0 34 38 34 76 0 34-12 56-16 68h-36c-4-12-16-34-16-68 0-38 12-76 34-76zM-62-206c-18 14-26 34-26 52 0 34 34 56 46 68h8c-14-22-28-44-28-68 0-20 0-36 0-52zM62-206c18 14 26 34 26 52 0 34-34 56-46 68h-8c14-22 28-44 28-68 0-20 0-36 0-52z"/><rect x="-78" y="-10" width="156" height="56" rx="9" fill="#2456c4"/><path fill="#bfeaff" d="M-68 0h24v20h-24zM-38 0h24v20h-24zM-8 0h24v20H-8zM22 0h46v20H22z"/><path fill="#ffd23f" d="M-78 27H78v6H-78z"/><circle cx="-46" cy="47" r="12" fill="#10284f"/><circle cx="46" cy="47" r="12" fill="#10284f"/></g></g></g>
+                        <g class="layer"><path fill="#63bf5c" d="M0 540c160-70 330-60 520-20s340-60 520-30 280 10 400 0v150H0z"/><g fill="#2c7f4b"><path transform="translate(420 520) scale(0.8)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/><path transform="translate(470 528) scale(1)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/><path transform="translate(930 506) scale(0.9)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/><path transform="translate(975 506) scale(0.7)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/><path transform="translate(120 528) scale(1.1)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/><path transform="translate(1300 506) scale(1)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/></g><path fill="#c98d4b" d="M590 545l130-96v96z"/><path fill="#a56c33" d="M720 449h14v96h-14zM622 545v-24h10v24zM664 545v-55h10v55z"/></g>
+                        <g class="layer"><path class="storm" fill="#6d3bd1" opacity=".55" d="M1130 0c40 90-24 170 14 270s-24 200 10 370h700V0z"/></g>
+                        <g class="layer near"><path d="M0 600c240-34 460-8 720-16s480-22 720 6v50H0z"/><path transform="translate(860 592) scale(1.5)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/><path transform="translate(250 592) scale(1.7)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/><path transform="translate(1120 586) scale(1.2)" d="M-5 0v-18h-27l18-28h-10l16-26h-8L0-104l16 32H8l16 26H14l18 28H5V0z"/></g>
+                    </g>
+                </svg>
+                <h3 id="games-title">Games I got lost in</h3>
+                <ul class="game-list">
+                    <li data-pick="west"><h4>Red Dead Redemption 2</h4><p>My favourite game of all.</p></li>
+                    <li data-pick="coast"><h4>GTA 6</h4><p>I like this one a lot too.</p></li>
+                    <li data-pick="island"><h4>Fortnite</h4><p>I played it so much in 2018.</p></li>
+                </ul>
+            </article>
+
+            <article class="films" id="films" aria-labelledby="films-title">
+                <div class="screen">
+                    <h3 id="films-title">If it is a&nbsp;comedy, I&nbsp;am&nbsp;in</h3>
+                    <p>Comedies are my favourite films, and Jonah Hill is my favourite actor. You may know him from Superbad and 21&nbsp;Jump&nbsp;Street.</p>
+                </div>
+                <div class="room">
+                    <svg class="audience" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                        <g class="row-back"><g transform="translate(45 72)"><g class="person" style="--i: 0"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/></g></g><g transform="translate(195 72)"><g class="person" style="--i: 7"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><path d="M-29 26V-6a29 31 0 0 1 58 0v32z"/></g></g><g transform="translate(495 72)"><g class="person" style="--i: 10"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><circle cy="-38" r="13"/></g></g><g transform="translate(645 72)"><g class="person" style="--i: 6"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/></g></g><g transform="translate(795 72)"><g class="person" style="--i: 2"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><path d="M-29 26V-6a29 31 0 0 1 58 0v32z"/></g></g><g transform="translate(945 72)"><g class="person" style="--i: 9"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/></g></g><g transform="translate(1245 72)"><g class="person" style="--i: 1"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/></g></g><g transform="translate(1395 72)"><g class="person" style="--i: 8"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><path d="M-29 26V-6a29 31 0 0 1 58 0v32z"/></g></g><rect x="-21" y="128" width="132" height="150" rx="22"/><rect x="129" y="128" width="132" height="150" rx="22"/><rect x="279" y="128" width="132" height="150" rx="22"/><rect x="429" y="128" width="132" height="150" rx="22"/><rect x="579" y="128" width="132" height="150" rx="22"/><rect x="729" y="128" width="132" height="150" rx="22"/><rect x="879" y="128" width="132" height="150" rx="22"/><rect x="1029" y="128" width="132" height="150" rx="22"/><rect x="1179" y="128" width="132" height="150" rx="22"/><rect x="1329" y="128" width="132" height="150" rx="22"/></g>
+                        <g class="row-front"><g transform="translate(-30 150)"><g class="person" style="--i: 10"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><circle cy="-38" r="13"/></g></g><g transform="translate(128 150)"><g class="person" style="--i: 6"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/></g></g><g transform="translate(286 150)"><g class="person" style="--i: 2"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><path d="M-29 26V-6a29 31 0 0 1 58 0v32z"/></g></g><g transform="translate(602 150)"><g class="person" style="--i: 5"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><circle cy="-38" r="13"/></g></g><g transform="translate(760 150)"><g class="person me" style="--i: 1"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><g class="curls-edge"><circle cy="-13" r="31"/><circle cx="-30" cy="-6" r="13"/><circle cx="-31" cy="-22" r="13"/><circle cx="-24" cy="-36" r="13"/><circle cx="-11" cy="-44" r="13"/><circle cx="5" cy="-45" r="13"/><circle cx="19" cy="-39" r="13"/><circle cx="29" cy="-27" r="13"/><circle cx="31" cy="-11" r="13"/><circle cx="-14" cy="-28" r="13"/><circle cx="8" cy="-30" r="13"/><circle cx="0" cy="-16" r="13"/></g><g class="curls"><circle cy="-13" r="31"/><circle cx="-30" cy="-6" r="13"/><circle cx="-31" cy="-22" r="13"/><circle cx="-24" cy="-36" r="13"/><circle cx="-11" cy="-44" r="13"/><circle cx="5" cy="-45" r="13"/><circle cx="19" cy="-39" r="13"/><circle cx="29" cy="-27" r="13"/><circle cx="31" cy="-11" r="13"/><circle cx="-14" cy="-28" r="13"/><circle cx="8" cy="-30" r="13"/><circle cx="0" cy="-16" r="13"/></g></g></g><g transform="translate(918 150)"><g class="person" style="--i: 8"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/><path d="M-29 26V-6a29 31 0 0 1 58 0v32z"/></g></g><g transform="translate(1076 150)"><g class="person" style="--i: 4"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/></g></g><g transform="translate(1392 150)"><g class="person" style="--i: 7"><path d="M-60 210V84c0-26 20-40 44-42V20h32v22c24 2 44 16 44 42v126z"/><ellipse rx="26" ry="31"/></g></g><rect x="-96" y="212" width="132" height="150" rx="22"/><rect x="62" y="212" width="132" height="150" rx="22"/><rect x="220" y="212" width="132" height="150" rx="22"/><rect x="378" y="212" width="132" height="150" rx="22"/><rect x="536" y="212" width="132" height="150" rx="22"/><rect x="694" y="212" width="132" height="150" rx="22"/><rect x="852" y="212" width="132" height="150" rx="22"/><rect x="1010" y="212" width="132" height="150" rx="22"/><rect x="1168" y="212" width="132" height="150" rx="22"/><rect x="1326" y="212" width="132" height="150" rx="22"/></g>
+                    </svg>
+                    <p class="room-note">I am the one with the curly hair. <button class="hobby-button" type="button" data-laugh hidden>Play the funny part</button></p>
+                </div>
+            </article>
+
+            <article class="beats" id="beats" aria-labelledby="beats-title">
+                <div class="beats-text">
+                    <h3 id="beats-title">I make beats</h3>
+                    <p>I produce them in FL Studio, where a beat can start from a grid like this one.<span data-beat-hint hidden> Press play, then switch the steps on and off to make your own.</span></p>
+                </div>
+                <div class="rack" hidden></div>
+            </article>
+
+            <article class="italian" id="italian" aria-labelledby="italian-title">
+                <div class="italian-text">
+                    <h3 id="italian-title">Trying to learn Italian</h3>
+                    <p>Romanian is my first language and I am fluent in English. Italian is the one I am learning now, and some words are almost the same as in Romanian.</p>
+                    <button class="hobby-button" type="button" data-next-word hidden>Next word</button>
+                </div>
+                <dl class="words" aria-live="polite">
+                    <div><dt>Italian</dt><dd lang="it"><span>notte</span></dd></div>
+                    <div><dt>Romanian</dt><dd lang="ro"><span>noapte</span></dd></div>
+                    <div><dt>English</dt><dd lang="en"><span>night</span></dd></div>
+                </dl>
+                <p class="italian-end">I also like books and driving. For the short version of all this, <a href="../cv/">read my CV</a>.</p>
+            </article>
         </section>
     </main>
 
