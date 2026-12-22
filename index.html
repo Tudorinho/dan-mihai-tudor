@@ -16,8 +16,11 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/dan-tudor.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="style.css?v=0da5c98d">
+    <link rel="preload" href="assets/dan-me.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="style.css?v=695cfc3b">
+    <link rel="stylesheet" href="home.css?v=5f7bfa79">
     <script src="script.js?v=68cbf73c" defer></script>
+    <script src="home.js?v=165ddd53" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -35,8 +38,15 @@
 
     <main id="main">
         <section class="hero" aria-labelledby="name">
+            <div class="scene">
+                <img src="assets/dan-green.webp" width="1152" height="2048" alt="Dan standing in front of the wrought-iron gate of the Vittoriano monument in Rome">
+                <img class="lantern" src="assets/dan-tudor.webp" width="1152" height="2048" alt="">
+            </div>
+            <h1 id="name"><span>Dan-Mihai</span> <span>Tudor</span></h1>
+            <div class="scene scene-front" aria-hidden="true">
+                <img src="assets/dan-me.webp" width="1152" height="2048" alt="">
+            </div>
             <div class="hero-text">
-                <h1 id="name">Dan-Mihai <br>Tudor</h1>
                 <p class="hero-role">Full-stack developer in Bucharest, building web applications with Laravel at <a href="https://webitfactory.io/" target="_blank" rel="noopener">WebitFactory</a>.</p>
                 <p class="hero-links">
                     <a class="button" href="projects/">See my projects</a>
@@ -45,52 +55,95 @@
                     <a href="https://github.com/Tudorinho" target="_blank" rel="noopener">GitHub</a>
                 </p>
             </div>
-            <div class="portrait">
-                <img src="assets/dan-tudor.webp" width="1152" height="2048" alt="Dan standing in front of the wrought-iron gate of the Vittoriano monument in Rome">
-            </div>
         </section>
 
-        <section class="section now" aria-labelledby="now-title">
-            <h2 id="now-title">What I do</h2>
+        <section class="now" aria-labelledby="now-title">
             <div class="now-text">
+                <h2 id="now-title">What I do</h2>
                 <p>I turn everyday office work into web applications: invoices, orders, stock, timesheets. When a step can run by itself, I automate it.</p>
+            </div>
+            <div class="desk">
+                <div class="desk-bar">
+                    <div class="switch" role="group" aria-label="Show the work" hidden>
+                        <button type="button" data-paper-on>On paper</button>
+                        <button type="button" data-paper-off>In an application</button>
+                    </div>
+                </div>
+                <ul class="papers">
+                    <li class="paper paper-invoice">
+                        <div class="art" aria-hidden="true">
+                            <p><b>Invoice 0042</b></p>
+                            <p><span>Design</span><span>1,200</span></p>
+                            <p><span>Materials</span><span>860</span></p>
+                            <p><b>Total</b><b>2,060 lei</b></p>
+                            <strong class="stamp">Sent</strong>
+                        </div>
+                        <h3>Invoicing</h3>
+                        <p>Invoices connected to SmartBill and to e‑Factura, Romania’s national e‑invoicing system.</p>
+                    </li>
+                    <li class="paper paper-site">
+                        <div class="art" aria-hidden="true">
+                            <p>Foundation<i style="--from: 0%; --to: 38%"></i></p>
+                            <p>Walls<i style="--from: 30%; --to: 76%"></i></p>
+                            <p>Roof<i style="--from: 68%; --to: 100%"></i></p>
+                        </div>
+                        <h3>Construction</h3>
+                        <p>Modules for building sites, planning, procurement, stock, timesheets and quality checks.</p>
+                    </li>
+                    <li class="paper paper-messages">
+                        <div class="art" aria-hidden="true">
+                            <p class="note">Call Maria back: where is her order?</p>
+                            <p>Is my order ready?</p>
+                            <p>It left this morning.</p>
+                            <p>Great, thank you!</p>
+                        </div>
+                        <h3>Integrations</h3>
+                        <p>WhatsApp, Telegram and The Marketer, with the slow tasks running in the background.</p>
+                    </li>
+                    <li class="paper paper-shop">
+                        <div class="art" aria-hidden="true">
+                            <p><span>Wall paint</span><span>120 lei</span></p>
+                            <p><span>Roller</span><span>30 lei</span></p>
+                            <p class="code"><span>Code WINTER</span><span>−15 lei</span></p>
+                            <p class="pay"><b>Pay 135 lei</b></p>
+                        </div>
+                        <h3>Online shops</h3>
+                        <p>Cart, checkout, discount codes and PDF invoices, with the admin panel behind them.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="books-head">
+                <h3>Some of my work projects at WebitFactory</h3>
                 <p class="more"><a href="projects/">See all my projects</a></p>
             </div>
-            <dl class="parts">
-                <div>
-                    <dt>Invoicing</dt>
-                    <dd>Invoices connected to SmartBill and to e‑Factura, Romania’s national e‑invoicing system.</dd>
-                </div>
-                <div>
-                    <dt>Construction</dt>
-                    <dd>Modules for building sites, planning, procurement, stock, timesheets and quality checks.</dd>
-                </div>
-                <div>
-                    <dt>Integrations</dt>
-                    <dd>WhatsApp, Telegram and The Marketer, with the slow tasks running in the background.</dd>
-                </div>
-                <div>
-                    <dt>Online shops</dt>
-                    <dd>Cart, checkout, discount codes and PDF invoices, with the admin panel behind them.</dd>
-                </div>
-            </dl>
-            <h3 class="group-title">Some of my work projects at WebitFactory</h3>
-            <ul class="picks">
-                <li>
-                    <h4><a href="projects/#crm">CRM and invoicing platform</a></h4>
-                    <p>Companies keep their contacts and deals in it, send their invoices and switch on the modules they need.</p>
+            <ul class="books">
+                <li class="book book-crm" style="--i: 0">
+                    <h4><a href="projects/#crm">CRM and invoicing platform<svg viewBox="0 0 300 220" aria-hidden="true"><g transform="rotate(-6 150 130)"><path d="M74 78h170v96H74z" fill="#fff"/><path d="M74 78h12v96H74z" fill="#2b6354"/><path d="M104 100h84v11h-84zM104 122h58v7h-58zM104 138h70v7h-70z" fill="#1e302b"/></g><circle cx="238" cy="170" r="25" fill="#ffd02e"/><path d="M226 170l9 9 16-18" fill="none" stroke="#1e302b" stroke-width="6"/></svg></a></h4>
+                    <div class="page">
+                        <p>Companies keep their contacts and deals in it, send their invoices and switch on the modules they need.</p>
+                        <p class="more"><a href="projects/#crm" tabindex="-1" aria-hidden="true">Try the demo</a></p>
+                    </div>
                 </li>
-                <li>
-                    <h4><a href="projects/#paint-shop">Paint shop</a></h4>
-                    <p>An online shop rebuilt in Laravel, with a calculator for how much paint a surface needs.</p>
+                <li class="book book-paint-shop" style="--i: 1">
+                    <h4><a href="projects/#paint-shop">Paint shop<svg viewBox="0 0 300 220" aria-hidden="true"><path d="M60 50h170v90H60z" fill="#2a93a8"/><path d="M140 116h112v40H140z" fill="#fff" stroke="#3a1208" stroke-width="6"/><path d="M252 136h20v36h-66v18" fill="none" stroke="#3a1208" stroke-width="7"/><path d="M196 188h20v32h-20z" fill="#3a1208"/></svg></a></h4>
+                    <div class="page">
+                        <p>An online shop rebuilt in Laravel, with a calculator for how much paint a surface needs.</p>
+                        <p class="more"><a href="projects/#paint-shop" tabindex="-1" aria-hidden="true">Try the demo</a></p>
+                    </div>
                 </li>
-                <li>
-                    <h4><a href="projects/#prices">Price comparison site</a></h4>
-                    <p>A scraper that collects prices from many vendors, and a page to filter, sort and compare them.</p>
+                <li class="book book-prices" style="--i: 2">
+                    <h4><a href="projects/#prices">Price comparison site<svg viewBox="0 0 300 220" aria-hidden="true"><path d="M28 62h110v24H28z" fill="#0c3d2c"/><path d="M28 98h146v24H28zM28 134h178v24H28zM28 170h214v24H28z" fill="#5fb894"/><circle cx="164" cy="74" r="12" fill="#ffd23f"/></svg></a></h4>
+                    <div class="page">
+                        <p>A scraper that collects prices from many vendors, and a page to filter, sort and compare them.</p>
+                        <p class="more"><a href="projects/#prices" tabindex="-1" aria-hidden="true">Try the demo</a></p>
+                    </div>
                 </li>
-                <li>
-                    <h4><a href="projects/#internal">Internal company application</a></h4>
-                    <p>A document library with access rights, a wiki, leave requests and the monthly leave report.</p>
+                <li class="book book-internal" style="--i: 3">
+                    <h4><a href="projects/#internal">Internal company application<svg viewBox="0 0 300 220" aria-hidden="true"><path d="M40 44h220v136H40z" fill="#fff"/><path d="M40 44h220v20H40z" fill="#5b34c4"/><g fill="#d9ccf7"><path d="M54 76h30v24h-30z"/><path d="M94 76h30v24h-30z"/><path d="M134 76h30v24h-30z"/><path d="M174 76h30v24h-30z"/><path d="M214 76h30v24h-30z"/><path d="M54 110h30v24h-30z"/><path d="M214 110h30v24h-30z"/><path d="M54 144h30v24h-30z"/><path d="M94 144h30v24h-30z"/><path d="M134 144h30v24h-30z"/><path d="M174 144h30v24h-30z"/><path d="M214 144h30v24h-30z"/></g><path d="M94 110h110v24H94z" fill="#ffb52e"/></svg></a></h4>
+                    <div class="page">
+                        <p>A document library with access rights, a wiki, leave requests and the monthly leave report.</p>
+                        <p class="more"><a href="projects/#internal" tabindex="-1" aria-hidden="true">Try the demo</a></p>
+                    </div>
                 </li>
             </ul>
         </section>

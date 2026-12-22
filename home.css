@@ -1,0 +1,741 @@
+/* Home: the opening, what I do, and the work projects as books. */
+
+/* Opening. Three layers: the photo, the name, and me in front of the name. */
+
+@property --r {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+.hero {
+    --size: clamp(5rem, min(21vw, 34svh), 22rem);
+    /* The photo starts right after the hyphen, whatever the size of the name. */
+    --split: calc(var(--edge) + var(--size) * 1.985);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: calc(100svh - var(--bar));
+    min-height: 36rem;
+    max-height: 66rem;
+    background: var(--sky);
+}
+
+.scene {
+    position: absolute;
+    inset: 0 0 0 var(--split);
+    overflow: hidden;
+    container-type: size;
+    background: #183830;
+}
+
+.scene img {
+    /* I am 28.85% of the photo's height, from 35.2% down, and 51.1% across. */
+    --tall: 80cqh;
+    --at: 50cqw;
+    /* Large enough to hold me at that height, and to reach both sides of the frame. */
+    --w: max(108cqw, var(--tall) / 0.2885 / 1.7778, var(--at) / 0.505);
+    --feet: 98cqh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--w);
+    max-width: none;
+    height: auto;
+    transform: translate(calc(var(--at) - var(--w) * 0.511), calc(var(--feet) - var(--w) * 1.7778 * 0.64));
+    translate: calc(var(--px, 0) * -9px) calc(var(--py, 0) * -4px);
+    transition: translate 0.5s ease-out;
+}
+
+.scene-front {
+    background: none;
+    pointer-events: none;
+}
+
+/* The real colours, in a circle that follows the pointer. */
+.scene .lantern {
+    --r: 0px;
+    mask-image: radial-gradient(circle at var(--x, 51%) var(--y, 45%), #000 calc(var(--r) * 0.72), transparent var(--r));
+    transition: --r 0.6s var(--ease), translate 0.5s ease-out;
+}
+
+.lantern[data-lit] {
+    --r: 10rem;
+}
+
+.lantern[data-lit="all"] {
+    --r: 110rem;
+    transition-duration: 1.2s, 0.5s;
+}
+
+.hero h1 {
+    position: relative;
+    padding-top: clamp(0.5rem, 3.4svh, 2.25rem);
+    font-size: var(--size);
+    font-weight: 750;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Dark on the sky, light on the photo. */
+.hero h1 span {
+    display: block;
+    padding: 0.02em 0 0.1em calc(var(--edge) - 0.05em);
+    margin-bottom: -0.12em;
+    background: linear-gradient(90deg, var(--iron) var(--split), #d6e5f7 0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-text {
+    position: relative;
+    width: var(--split);
+    margin-top: auto;
+    padding: 1.5rem 2rem clamp(1.75rem, 5svh, 3.5rem) var(--edge);
+}
+
+.hero-role {
+    max-width: 30ch;
+    font-size: clamp(1.25rem, min(1.75vw, 2.9svh), 1.75rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+}
+
+.hero .hero-links {
+    margin-top: clamp(1rem, 2.6svh, 1.75rem);
+}
+
+/* It opens on the photo in its real colours. They drain away and the name comes up behind me. */
+@media (prefers-reduced-motion: no-preference) {
+    .lantern {
+        animation: drain 1.7s 0.45s cubic-bezier(0.7, 0, 0.25, 1) backwards;
+    }
+
+    .hero h1 span {
+        animation: rise 1.25s 0.75s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+    }
+
+    .hero h1 span + span {
+        animation-delay: 0.92s;
+    }
+
+    .hero-text > * {
+        animation: come-in 0.8s 1.35s var(--ease) backwards;
+    }
+
+    .hero-text > * + * {
+        animation-delay: 1.5s;
+    }
+}
+
+@keyframes drain {
+    from {
+        --r: 110rem;
+    }
+}
+
+@keyframes rise {
+    from {
+        clip-path: inset(0 0 100% 0);
+        font-weight: 200;
+        transform: translateY(85%);
+    }
+
+    to {
+        clip-path: inset(-10% 0 -10% 0);
+    }
+}
+
+@keyframes come-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+}
+
+/* What I do */
+
+.now {
+    overflow-x: clip;
+    padding: clamp(4.5rem, 9vw, 8rem) var(--edge) clamp(1rem, 2vw, 2rem);
+}
+
+.now-text h2 {
+    font-size: clamp(3.25rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+}
+
+.now-text p {
+    max-width: 25em;
+    margin-top: 1.75rem;
+    font-size: clamp(1.625rem, 3.2vw, 2.75rem);
+    font-weight: 350;
+    line-height: 1.25;
+    text-wrap: pretty;
+}
+
+/* Four papers on a wooden desk. They straighten up and become an application. */
+
+.desk {
+    --go: 0.9s cubic-bezier(0.5, 0, 0.1, 1);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border: 0.5rem solid var(--iron);
+    background: var(--iron);
+    transition: background-color var(--go), border-color var(--go);
+}
+
+.desk-bar {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: 0 0.5rem 0.5rem;
+    color: #fff;
+}
+
+.desk :focus-visible {
+    outline-color: #fff;
+}
+
+.switch {
+    display: flex;
+}
+
+.switch button {
+    padding: 0.35rem 1.1rem 0.45rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.switch button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--iron);
+}
+
+.papers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.paper {
+    --ink: var(--iron);
+    position: relative;
+    padding: 1.25rem 1.35rem 1.6rem;
+    background: #fff;
+    transition: transform var(--go), box-shadow var(--go);
+    transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.paper h3 {
+    margin-top: 1.25rem;
+}
+
+.paper > p {
+    margin-top: 0.35rem;
+    font-size: 1.125rem;
+    line-height: 1.42;
+    text-wrap: pretty;
+}
+
+.art {
+    position: relative;
+    display: grid;
+    align-content: center;
+    height: 12.5rem;
+    margin: -1.25rem -1.35rem 0;
+    padding: 1rem 1.35rem;
+    background: var(--back);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    transition: background-color var(--go), filter var(--go);
+    transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.art p {
+    display: flex;
+    justify-content: space-between;
+}
+
+.paper-invoice { --back: var(--sky); --i: 0; }
+.paper-site { --back: #ffd02e; --i: 1; }
+.paper-messages { --back: #b9ecd2; --i: 2; }
+.paper-shop { --back: #f59a80; --i: 3; }
+
+.paper-invoice .art p {
+    padding-block: 0.4rem;
+}
+
+.paper-invoice .art p + p {
+    border-top: 2px solid rgb(30 48 43 / 0.3);
+}
+
+.stamp {
+    position: absolute;
+    top: 0.7rem;
+    right: 1rem;
+    padding: 0.1rem 0.7rem 0.2rem;
+    border: 3px solid #a2203c;
+    color: #a2203c;
+    font-size: 1.375rem;
+    font-weight: 800;
+    transform: rotate(-9deg);
+    transition: transform 0.35s 1.1s cubic-bezier(0.3, 1.8, 0.5, 1), opacity 0.15s 1.1s;
+}
+
+.paper-site .art {
+    gap: 0.7rem;
+}
+
+.paper-site .art p {
+    display: block;
+    font-weight: 650;
+}
+
+.paper-site i {
+    display: block;
+    width: calc(var(--to) - var(--from));
+    height: 1rem;
+    margin: 0.2rem 0 0 var(--from);
+    background: #17181a;
+    transform-origin: 0 0;
+    transition: transform 0.7s 1s var(--ease);
+}
+
+.paper-site p:nth-child(2) i { transition-delay: 1.25s; }
+.paper-site p:nth-child(3) i { transition-delay: 1.5s; }
+
+.paper-messages .art {
+    gap: 0.45rem;
+}
+
+.paper-messages .art p {
+    justify-self: start;
+    padding: 0.35rem 0.85rem 0.45rem;
+    border-radius: 1rem 1rem 1rem 0.2rem;
+    background: #fff;
+    transform-origin: 0 100%;
+    transition: transform 0.4s 1s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s 1s;
+}
+
+.paper-messages .art p:nth-child(3) {
+    justify-self: end;
+    border-radius: 1rem 1rem 0.2rem 1rem;
+    background: #0c3d2c;
+    color: #fff;
+    transform-origin: 100% 100%;
+    transition-delay: 1.35s;
+}
+
+.paper-messages .art p:nth-child(4) {
+    transition-delay: 1.7s;
+}
+
+/* What the messages were before: a note to call back */
+.paper-messages .art .note {
+    position: absolute;
+    top: 2.1rem;
+    left: 1.35rem;
+    right: 1.35rem;
+    padding: 0;
+    background: none;
+    font-weight: 650;
+    line-height: calc(1.95rem + 1.5px);
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.25s;
+}
+
+.paper-messages[data-paper] .art .note {
+    opacity: 1;
+    transform: none;
+}
+
+.paper-shop .art {
+    gap: 0.35rem;
+}
+
+.paper-shop .code {
+    font-weight: 700;
+}
+
+.paper-shop .code,
+.paper-shop .pay {
+    transition: transform 0.4s 1.2s var(--ease), opacity 0.3s 1.2s;
+}
+
+.paper-shop .pay {
+    justify-content: center;
+    margin-top: 0.4rem;
+    padding: 0.4rem 1rem 0.5rem;
+    background: var(--iron);
+    color: #fff;
+    transition-delay: 1.5s;
+}
+
+/* On paper */
+
+.desk[data-paper] {
+    border-color: #c39a6b;
+    background: #c39a6b;
+}
+
+.paper[data-paper] {
+    z-index: 1;
+    box-shadow: 0 0.6rem 1.6rem rgb(60 35 10 / 0.35);
+    transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
+}
+
+.paper-invoice { --turn: -7deg; --dx: 8%; --dy: 1.25rem; }
+.paper-site { --turn: 5deg; --dx: -7%; --dy: -1rem; }
+.paper-messages { --turn: -4deg; --dx: 5%; --dy: 2rem; }
+.paper-shop { --turn: 8deg; --dx: -9%; --dy: -0.25rem; }
+
+.desk[data-paper] .desk-bar {
+    color: var(--iron);
+}
+
+/* Ruled paper */
+.paper[data-paper] .art {
+    background: repeating-linear-gradient(#fff 0 1.95rem, #c9ced6 0 calc(1.95rem + 1.5px)) #fff;
+    filter: grayscale(1);
+}
+
+.paper-invoice[data-paper] .art {
+    background: #fff;
+}
+
+.paper[data-paper] .stamp {
+    opacity: 0;
+    transform: rotate(-9deg) scale(2.2);
+    transition-duration: 0.1s;
+    transition-delay: 0s;
+}
+
+.paper[data-paper] .art i {
+    transform: scaleX(0.04);
+    transition-delay: 0s;
+}
+
+.paper[data-paper] .art p:is(.code, .pay),
+.paper-messages[data-paper] .art p {
+    opacity: 0;
+    transform: scale(0.6);
+    transition-delay: 0s;
+}
+
+/* Pointing at a paper plays its drawing again. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .paper-invoice:not([data-paper]):hover .stamp {
+        animation: stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+
+    .paper-site:not([data-paper]):hover i {
+        animation: build 0.7s calc(var(--n, 0) * 0.2s) var(--ease) backwards;
+    }
+
+    .paper-messages:not([data-paper]):hover .art p:not(.note) {
+        animation: pop 0.4s calc(var(--n, 0) * 0.25s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    }
+
+    .paper-shop:not([data-paper]):hover :is(.code, .pay) {
+        animation: pop 0.4s calc(var(--n, 0) * 0.2s) var(--ease) backwards;
+    }
+}
+
+.art p:nth-child(2) { --n: 1; }
+.art p:nth-child(3) { --n: 2; }
+.paper-messages p:nth-child(2) { --n: 0; }
+.paper-messages p:nth-child(3) { --n: 1; }
+.paper-messages p:nth-child(4) { --n: 2; }
+.paper-shop .code { --n: 0; }
+.paper-shop .pay { --n: 1; }
+
+@keyframes stamp {
+    from {
+        opacity: 0;
+        transform: rotate(-9deg) scale(2.2);
+    }
+}
+
+@keyframes build {
+    from {
+        transform: scaleX(0.04);
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
+/* Work projects: books from the shelf on the projects page. They open when pointed at. */
+
+.books-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.books-head h3 {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.books-head .more {
+    margin: 0;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    margin-top: 2rem;
+}
+
+.book {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    perspective: 190rem;
+}
+
+.book h4 {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    margin: 0;
+    transform-origin: 0 50%;
+    transition: transform 0.8s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.book h4 a {
+    display: block;
+    height: 100%;
+    padding: clamp(1.25rem, 2vw, 1.9rem);
+    background: var(--cover);
+    color: var(--on, #fff);
+    font-size: clamp(1.625rem, 2.55vw, 2.375rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    text-wrap: balance;
+}
+
+.book svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+/* The covers lift for a moment when they come into view, to show that they open. */
+.books[data-peek] h4 {
+    animation: peek 1s calc(var(--i) * 130ms) ease-in-out;
+}
+
+@keyframes peek {
+    45% {
+        transform: rotateY(-32deg);
+    }
+}
+
+/* The fold where the cover meets the spine */
+.book h4::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0.7rem;
+    width: 2px;
+    background: rgb(0 0 0 / 0.18);
+    pointer-events: none;
+}
+
+.book-crm { --cover: linear-gradient(#c5d8ef 80%, #2b6354 0); --on: var(--iron); }
+.book-paint-shop { --cover: linear-gradient(#ee6c4d 60%, #f8d9cf 0); --on: #3a1208; }
+.book-prices { --cover: linear-gradient(90deg, #17805a 0.7rem, #b9ecd2 0); --on: #0c3d2c; }
+.book-internal { --cover: linear-gradient(#d9ccf7 0 0) 0 1rem / 100% calc(100% - 2rem) no-repeat, #2d1b5e; --on: #2d1b5e; }
+
+.book-internal h4 a,
+.book-prices h4 a {
+    padding-top: calc(clamp(1.25rem, 2vw, 1.9rem) + 0.6rem);
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: clamp(1.1rem, 1.8vw, 1.75rem);
+    background: linear-gradient(90deg, #dfe3e8, #fff 1.75rem);
+    font-size: 1.1875rem;
+    line-height: 1.42;
+}
+
+.page .more a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+@media (hover: hover) and (min-width: 56.01rem) {
+    .book:hover h4,
+    .book:focus-within h4 {
+        transform: rotateY(-87deg);
+    }
+}
+
+@media (max-width: 75rem) and (min-width: 56.01rem) {
+    .papers,
+    .books {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .book {
+        aspect-ratio: 5 / 4;
+    }
+}
+
+/* Without a pointer the books lie open: the cover on the left, the page on the right. */
+@media (hover: none), (max-width: 56rem) {
+    .books {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    }
+
+    .book {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        aspect-ratio: auto;
+        min-height: 15rem;
+    }
+
+    .book h4 {
+        position: relative;
+        inset: auto;
+    }
+
+    .book h4 a {
+        padding-left: 1.4rem;
+        font-size: 1.5rem;
+        hyphens: manual;
+    }
+
+    .page {
+        font-size: 1.0625rem;
+        gap: 0.75rem;
+    }
+
+    .page .more {
+        margin: 0;
+        font-size: 1.125rem;
+    }
+}
+
+/* Low laptop screens: the links stay on one line. */
+@media (min-width: 56.01rem) and (max-height: 50rem) {
+    .hero-text {
+        padding-right: 0.5rem;
+    }
+
+    .hero .hero-links {
+        gap: 0.5rem 1rem;
+        font-size: 1.0625rem;
+    }
+
+    .hero .hero-links .button {
+        padding: 0.45rem 1rem 0.55rem;
+    }
+}
+
+@media (max-width: 56rem) {
+    /* The photo fills the screen, with the words on a panel over it. */
+    .hero {
+        --split: 0%;
+        --size: clamp(4rem, 21.2vw, 11rem);
+        height: calc(100svh - var(--bar));
+        min-height: 37rem;
+        max-height: 60rem;
+        background: #183830;
+    }
+
+    .scene img {
+        --tall: 78cqh;
+        --at: max(68cqw, 100cqw - 13rem);
+        --feet: 88cqh;
+    }
+
+    .hero h1 {
+        padding-top: 1rem;
+    }
+
+    .hero-text {
+        width: auto;
+        padding: 1.25rem var(--edge) 1.5rem;
+        background: var(--sky);
+    }
+
+    .hero-role {
+        max-width: 34ch;
+        font-size: clamp(1.1875rem, 5.2vw, 1.5rem);
+        line-height: 1.32;
+    }
+
+    .hero .hero-links {
+        gap: 0.65rem 1.4rem;
+        margin-top: 0.9rem;
+    }
+
+    .papers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* A phone held sideways: placed by my head, because my feet do not fit. */
+@media (max-width: 56rem) and (orientation: landscape) {
+    .scene img {
+        --feet: calc(11cqh + var(--w) * 0.5129);
+    }
+}
+
+@media (max-width: 40rem) {
+    .desk {
+        margin-inline: calc(var(--edge) * -1);
+        border-width: 0.5rem 0;
+    }
+
+    .desk-bar {
+        padding-inline: var(--edge);
+    }
+
+    .papers {
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: 0.5rem;
+    }
+
+    .paper {
+        transition-delay: 0s;
+    }
+
+    .art {
+        height: 11rem;
+        transition-delay: 0s;
+    }
+
+    .paper-invoice { --turn: -4deg; --dx: -1%; --dy: 0.5rem; }
+    .paper-site { --turn: 3deg; --dx: 2%; --dy: 0; }
+    .paper-messages { --turn: -3deg; --dx: -2%; --dy: 0; }
+    .paper-shop { --turn: 4deg; --dx: 1%; --dy: 0; }
+}
