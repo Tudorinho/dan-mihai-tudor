@@ -1,258 +1,898 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/* The palette comes from the portrait: evening sky, iron gate, marble. */
+@font-face {
+    font-family: "Ysabeau Office";
+    src: url("assets/ysabeau-office.woff2") format("woff2");
+    font-weight: 1 1000;
+    font-display: swap;
+}
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+:root {
+    --sky: #c5d8ef;
+    --mist: #f4f7fb;
+    --iron: #1e302b;
+    --iron-soft: #4c5f59;
+    --verdigris: #2b6354;
+    --marble: #d5d3cf;
+    --bar: 4rem;
+    --edge: max(clamp(1.25rem, 5vw, 4.5rem), (100vw - 81rem) / 2);
+    --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+    --camera: cubic-bezier(0.6, 0, 0.15, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--bar);
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: lightblue;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+    margin: 0;
+    background: var(--mist);
+    color: var(--iron);
+    font: 450 1.25rem/1.5 "Ysabeau Office", "Gill Sans", "Trebuchet MS", sans-serif;
 }
 
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 1000px;
-  min-height: 1000px;
-  background: #fff;
-  margin: 50px;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  box-shadow: 0 35px 55px rgba(0, 0, 0, 0.1);
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
 }
 
-.container .left_side {
-  position: relative;
-  background: #003147;
-  padding: 40px;
+ul,
+ol {
+    list-style: none;
 }
 
-.profileText {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+h2 {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
 }
 
-.profileText .imgBx {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  overflow: hidden;
+h3 {
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
-.profileText .imgBx img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s;
 }
 
-.profileText h2 {
-  color: #fff;
-  font-size: 1.5em;
-  margin-top: 20px;
-  text-transform: uppercase;
-  text-align: center;
-  font-weight: 600;
-  line-height: 1.4em;
+a:hover {
+    text-decoration-color: currentColor;
 }
 
-.profileText h2 span {
-  font-size: 0.8em;
-  font-weight: 300;
+button {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
 
-.contactInfo {
-  padding-top: 40px;
+:focus-visible {
+    outline: 3px solid var(--verdigris);
+    outline-offset: 4px;
 }
 
-.title {
-  color: #fff;
-  text-transform: uppercase;
-  font-weight: 600;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
+[hidden] {
+    display: none !important;
 }
 
-.contactInfo ul {
-  position: relative;
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.4rem 0.7rem;
+    background: var(--iron);
+    color: var(--mist);
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color 0.2s;
 }
 
-.contactInfo ul li {
-  position: relative;
-  list-style: none;
-  margin: 10px 0;
-  cursor: pointer;
+.button:hover {
+    background: var(--verdigris);
 }
 
-.contactInfo ul li .icon {
-  display: inline-block;
-  width: 30px;
-  font-size: 18px;
-  color: #03a9f4;
+.skip {
+    position: fixed;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    padding: 0.75rem 1.25rem;
+    background: var(--iron);
+    color: var(--mist);
+    transform: translateY(-110%);
 }
 
-.contactInfo ul li span {
-  color: #fff;
-  font-weight: 300;
+.skip:focus {
+    transform: none;
 }
 
-.contactInfo.education li {
-  margin-bottom: 15px;
+.section {
+    padding: clamp(4.5rem, 10vw, 8.5rem) var(--edge);
 }
 
-.contactInfo.education h5 {
-  color: #03a9f4;
-  font-weight: 500;
+/* Header */
+
+.bar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: var(--bar);
+    padding-inline: var(--edge);
+    background: var(--mist);
+    font-size: 1.125rem;
 }
 
-.contactInfo.education h4:nth-child(2) {
-  color: #fff;
-  font-weight: 500;
+.bar a {
+    text-decoration: none;
 }
 
-.contactInfo.education h4 {
-  color: #fff;
-  font-weight: 300;
+.bar-name {
+    margin-right: auto;
+    font-weight: 750;
 }
 
-.contactInfo.language .percent {
-  position: relative;
-  width: 100%;
-  height: 6px;
-  background: #081921;
-  display: block;
-  margin-top: 5px;
+.bar nav {
+    position: relative;
+    display: flex;
+    gap: 1.75rem;
 }
 
-.contactInfo.language .percent div {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background: #03a9f4;
+.bar nav a {
+    padding-block: 0.4rem;
 }
 
-.container .right_side {
-  position: relative;
-  background: #fff;
-  padding: 40px;
+.nav-mark {
+    position: absolute;
+    bottom: 0.2rem;
+    left: 0;
+    width: 1px;
+    height: 3px;
+    background: var(--verdigris);
+    opacity: 0;
+    transform-origin: 0 0;
+    transition: transform 0.45s var(--ease), opacity 0.2s;
 }
 
-.about {
-  margin-bottom: 50px;
+.bar-print {
+    font-weight: 650;
+    color: var(--verdigris);
 }
 
-.about:last-child {
-  margin-bottom: 0;
+.bar-print:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
-.title2 {
-  color: #003147;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
+/* Hero: the camera starts on the monument and moves in on Dan,
+   while his name gains weight. */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    height: calc(100svh - var(--bar));
+    min-height: 34rem;
+    max-height: 62rem;
+    background: var(--sky);
 }
 
-p {
-  color: #333;
-}
-
-.about .box {
-  display: flex;
-  flex-direction: row;
-  margin: 20px 0;
-}
-
-.about .box .text h4 {
-  text-transform: uppercase;
-  color: #2a7da2;
-  font-size: 16px;
-}
-
-.skills .box {
-  position: relative;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  justify-content: center;
-  align-items: center;
-}
-
-.skills .box h4 {
-  text-transform: uppercase;
-  color: #848c99;
-  font-weight: 500;
-}
-
-.skills .box .percent {
-  position: relative;
-  width: 100%;
-  height: 10px;
-  background: #f0f0f0;
-}
-
-.skills .box .percent div {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background: #03a9f4;
-}
-
-.interest ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.interest ul li {
-  list-style: none;
-  color: #333;
-  font-weight: 500;
-  margin: 10px 0;
-}
-
-.interest ul li .fa {
-  color: #03a9f4;
-  font-size: 18px;
-  width: 20px;
-  margin-right: 2px;
-}
-
-@media (max-width: 1000px) {
-  .container {
-    margin: 10px;
-    grid-template-columns: repeat(1, 1fr);
-  }
-
-  .interest ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .about .box {
+.hero-text {
+    display: flex;
     flex-direction: column;
-  }
+    justify-content: flex-end;
+    padding: 3rem 1.5rem clamp(2.5rem, 7vh, 5rem) var(--edge);
+}
 
-  .about .box .year_company {
-    min-width: 150px;
-    margin-bottom: 5px;
-  }
+h1 {
+    font-size: clamp(3.75rem, 9.4vw, 9.5rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    animation: gain-weight 3.2s 0.2s var(--camera) both;
+}
 
-  .interest ul {
-    grid-template-columns: repeat(1, 1fr);
-  }
+.hero-role {
+    max-width: 31ch;
+    margin-top: clamp(1.5rem, 4vh, 2.5rem);
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+}
+
+.hero-links,
+.feature-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 2rem;
+}
+
+.portrait {
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+    background: var(--marble);
+}
+
+.portrait img {
+    /* Sized so that the frame always holds him from head to toe. */
+    --w: max(100cqw, 128cqh);
+    --from: 0.64;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--w);
+    height: auto;
+    transform-origin: 0 0;
+    /* His face is 51% across and 37.5% down the photo. */
+    transform: translate(max(100cqw - var(--w), 50cqw - var(--w) * 0.512), calc(33cqh - var(--w) * 1.7778 * 0.375));
+    animation: move-in 3.2s 0.2s var(--camera) both;
+}
+
+/* A wider frame leaves less room to start further away. */
+@container (min-aspect-ratio: 0.81) {
+    .portrait img {
+        --from: 0.76;
+    }
+}
+
+@container (min-aspect-ratio: 0.96) {
+    .portrait img {
+        --from: 0.9;
+    }
+}
+
+@container (min-aspect-ratio: 1.15) {
+    .portrait img {
+        --from: 1;
+    }
+}
+
+@keyframes move-in {
+    from {
+        transform: translate(calc(50cqw - var(--w) * 0.5 * var(--from)), 0px) scale(var(--from));
+    }
+}
+
+@keyframes gain-weight {
+    from {
+        font-weight: 150;
+    }
+}
+
+/* Experience: one line, turning into the gate's key pattern at every stop. */
+
+.path {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.path li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 17rem) minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.path li:last-child {
+    padding-bottom: 0;
+}
+
+.path li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 2.75rem;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    background: var(--verdigris);
+    transform-origin: 0 0;
+}
+
+.key {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    fill: none;
+    stroke: var(--verdigris);
+    stroke-width: 6;
+    stroke-dasharray: 1;
+}
+
+.when {
+    padding-top: 0.25rem;
+    color: var(--iron-soft);
+}
+
+.where {
+    font-weight: 600;
+}
+
+.what p + p {
+    max-width: 38rem;
+    margin-top: 0.75rem;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .key path {
+            animation: draw linear both;
+            animation-timeline: view();
+            animation-range: entry 60% cover 26%;
+        }
+
+        .path li:not(:last-child)::before {
+            animation: grow linear both;
+            animation-timeline: view();
+            animation-range: cover 14% cover 40%;
+        }
+    }
+}
+
+@keyframes draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+/* Projects */
+
+.projects {
+    background: #fff;
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.feature-shot {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    background: #2143b5;
+}
+
+.feature-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 2.4s var(--ease);
+}
+
+/* The screenshot is taller than its frame: pointing at the project scrolls it to the end. */
+.feature:has([data-play]:hover, [data-play]:focus-visible) .feature-shot img {
+    transform: translateY(-22%);
+}
+
+.feature-text h3 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.feature-text p + p:not(.feature-links) {
+    margin-top: 1rem;
+}
+
+.team-title {
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    margin-top: 1.5rem;
+}
+
+.team h4 {
+    margin-bottom: 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Skills */
+
+.skills-hint {
+    margin-top: 1rem;
+    color: var(--iron-soft);
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    margin-top: 2.5rem;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.5rem 1.75rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.2;
+}
+
+.skill-list button {
+    background: linear-gradient(var(--sky), var(--sky)) 0 88% / 0 0.38em no-repeat;
+    font-weight: 450;
+    transition: background-size 0.45s var(--ease), font-weight 0.3s;
+}
+
+.skill-list button:hover {
+    background-size: 100% 0.12em;
+}
+
+.skill-list button[aria-pressed="true"] {
+    background-size: 100% 0.38em;
+    font-weight: 650;
+}
+
+.places li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    padding-block: 0.55rem;
+    transition: transform 0.45s var(--ease), color 0.3s;
+}
+
+.places li::before {
+    content: "";
+    position: absolute;
+    top: 0.65rem;
+    bottom: 0.55rem;
+    left: -1.5rem;
+    width: 6px;
+    background: var(--verdigris);
+    transform: scaleY(0);
+    transition: transform 0.45s var(--ease);
+}
+
+.places strong {
+    font-weight: 700;
+}
+
+.places span {
+    color: var(--iron-soft);
+}
+
+.places[data-active] li:not([data-on]) {
+    color: var(--iron-soft);
+}
+
+.places[data-active] li:not([data-on]) strong {
+    font-weight: 450;
+}
+
+.places li[data-on] {
+    transform: translateX(1.5rem);
+}
+
+.places li[data-on]::before {
+    transform: none;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.facts dt {
+    font-weight: 700;
+}
+
+/* Contact */
+
+.contact {
+    background: var(--iron);
+    color: var(--mist);
+}
+
+.contact :focus-visible {
+    outline-color: var(--sky);
+}
+
+.contact-mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
+    margin-top: 1.5rem;
+}
+
+.contact-mail a {
+    color: var(--sky);
+    font-size: clamp(1.625rem, 5vw, 3.5rem);
+    line-height: 1.2;
+}
+
+.contact-mail button {
+    padding: 0.4rem 1rem 0.5rem;
+    border: 1.5px solid currentColor;
+    font-size: 1.125rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.contact-mail button:hover {
+    background: var(--mist);
+    color: var(--iron);
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.25rem;
+    margin-top: 3rem;
+}
+
+/* Game window */
+
+.player {
+    width: min(76rem, 100vw - 2rem);
+    height: min(56rem, 100dvh - 2rem);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: var(--iron);
+    color: var(--mist);
+}
+
+.player[open] {
+    display: flex;
+    flex-direction: column;
+    animation: open-window 0.45s var(--ease);
+}
+
+.player::backdrop {
+    background: rgb(30 48 43 / 0.7);
+}
+
+@keyframes open-window {
+    from {
+        clip-path: inset(48% 20%);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+.player-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 1.25rem 0.8rem;
+}
+
+.player :focus-visible {
+    outline-color: var(--sky);
+}
+
+.player-bar button {
+    font-weight: 700;
+}
+
+.player iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #edf2fb;
+}
+
+@media (max-width: 56rem) {
+    .hero {
+        display: flex;
+        flex-direction: column-reverse;
+        height: auto;
+        max-height: none;
+    }
+
+    .portrait {
+        height: min(58svh, 34rem);
+    }
+
+    .hero-text {
+        padding: 2rem var(--edge) 3rem;
+    }
+
+    h1 {
+        font-size: clamp(3.75rem, 19vw, 8rem);
+    }
+
+    .feature,
+    .skills {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .team,
+    .facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .places {
+        padding-left: 1.5rem;
+    }
+
+    .places li[data-on] {
+        transform: none;
+    }
+
+    .path li {
+        grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .what {
+        grid-column: 2;
+        margin-top: 0.25rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .bar {
+        gap: 1rem;
+        font-size: 1.0625rem;
+    }
+
+    .bar-name,
+    .bar-print {
+        display: none;
+    }
+
+    .bar nav {
+        flex: 1;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after,
+    ::backdrop {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Printing gives a one-page resume. */
+
+@page {
+    size: A4;
+    margin: 14mm 16mm;
+}
+
+@media print {
+    body {
+        background: #fff;
+        font-size: 10.5pt;
+        line-height: 1.35;
+    }
+
+    .bar,
+    .skip,
+    .portrait,
+    .hero-links,
+    .feature-shot,
+    .feature-links,
+    .skills-hint,
+    .places,
+    .player,
+    .key,
+    .contact h2,
+    .contact button,
+    .path li::before {
+        display: none !important;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        display: contents;
+    }
+
+    .hero {
+        display: block;
+        height: auto;
+        min-height: 0;
+        order: -2;
+        background: none;
+    }
+
+    .contact {
+        order: -1;
+        background: none;
+        color: inherit;
+    }
+
+    .hero-text,
+    .section {
+        padding: 0;
+    }
+
+    h1 {
+        font-size: 30pt;
+        line-height: 1;
+        animation: none;
+    }
+
+    h1 br {
+        display: none;
+    }
+
+    .hero-role {
+        max-width: none;
+        margin-top: 4pt;
+        font-size: 12pt;
+    }
+
+    .contact .section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 14pt;
+        margin-top: 6pt;
+    }
+
+    .contact-mail {
+        margin: 0;
+    }
+
+    .contact-links {
+        display: contents;
+    }
+
+    .contact-links li:last-child {
+        display: none;
+    }
+
+    .contact-mail a {
+        color: inherit;
+        font-size: inherit;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    [data-print-text] {
+        font-size: 0;
+    }
+
+    [data-print-text]::after {
+        content: attr(data-print-text);
+        font-size: 10.5pt;
+    }
+
+    h2 {
+        margin-top: 16pt;
+        font-size: 15pt;
+        color: var(--verdigris);
+    }
+
+    h3,
+    .feature-text h3 {
+        margin: 0;
+        font-size: 11.5pt;
+    }
+
+    .path,
+    .feature,
+    .team,
+    .skills {
+        margin-top: 6pt;
+    }
+
+    .path li {
+        grid-template-columns: 54mm 1fr;
+        column-gap: 0;
+        padding-bottom: 7pt;
+        break-inside: avoid;
+    }
+
+    .what {
+        grid-column: auto;
+        margin: 0;
+    }
+
+    .when {
+        padding: 0;
+    }
+
+    .what p + p,
+    .feature-text p + p:not(.feature-links) {
+        max-width: none;
+        margin-top: 2pt;
+    }
+
+    .feature,
+    .skills {
+        display: block;
+    }
+
+    .team-title {
+        margin-top: 9pt;
+    }
+
+    .team {
+        display: block;
+    }
+
+    .team li {
+        margin-top: 3pt;
+    }
+
+    .team h4 {
+        margin: 0;
+        font-size: inherit;
+    }
+
+    .skill-list {
+        gap: 0 10pt;
+        font-size: inherit;
+    }
+
+    .skill-list button,
+    .skill-list button[aria-pressed="true"] {
+        background: none;
+        font-weight: inherit;
+    }
+
+    .facts {
+        display: block;
+        margin-top: 4pt;
+    }
+
+    .facts div {
+        display: flex;
+        gap: 5pt;
+    }
 }

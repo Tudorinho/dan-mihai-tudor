@@ -1,253 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
-        integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dan-Mihai Tudor, full-stack developer in Bucharest</title>
+    <meta name="description" content="Resume of Dan-Mihai Tudor, a full-stack developer at WebitFactory in Bucharest who works with Laravel, PHP, JavaScript and Tailwind CSS.">
+    <meta name="theme-color" content="#f4f7fb">
+    <link rel="canonical" href="https://tudorinho.github.io/my-resume/">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Dan-Mihai Tudor, full-stack developer">
+    <meta property="og:description" content="Experience, projects and contact details.">
+    <meta property="og:url" content="https://tudorinho.github.io/my-resume/">
+    <meta property="og:image" content="https://tudorinho.github.io/my-resume/assets/preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/dan-tudor.webp" as="image" type="image/webp">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="img/resume1.svg" type="image/x-icon">
-    <title>Dan Tudor - Resume</title>
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-    <div class="container">
+    <a class="skip" href="#main">Skip to content</a>
 
+    <header class="bar">
+        <a class="bar-name" href="#top">Dan Tudor</a>
+        <nav aria-label="Sections">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+            <span class="nav-mark" aria-hidden="true"></span>
+        </nav>
+        <button class="bar-print" type="button" data-print hidden>Save as PDF</button>
+    </header>
 
-        <div class="left_side">
-            <div class="profileText">
-                <div class="imgBx">
-                    <img src="img/3dan.jpg" alt="picture with me" id="myPicture">
-                </div>
-                <h2>Dan-Mihai Tudor<br><span>Full-Stack Developer at <a
-                            href="https://webitfactory.io/">WebitFactory</a></span></h2>
-            </div>
-
-            <div class="contactInfo">
-                <h3 class="title">Contact Info</h3>
-                <ul>
-                    <li>
-                        <span class="icon"><i class="fa fa-phone" aria-hidden="true"></i></span>
-                        <span class="text"><a href="tel:+40768923615">My phone number</a></span>
-                    </li>
-                    <li>
-                        <span class="icon"><i class="fa fa-envelope" aria-hidden="true"></i></span>
-                        <span class="text"><a href="mailto:dantudor_02@yahoo.com">My Yahoo Mail address</a></span>
-                    </li>
-                    <li>
-                        <span class="icon"><i class="fa fa-envelope" aria-hidden="true"></i></span>
-                        <span class="text"><a href="mailto:tdm2002dmt@gmail.com">My Gmail address</a></span>
-                    </li>
-                    <li>
-                        <span class="icon"><i class="fa fa-linkedin" aria-hidden="true"></i></span>
-                        <span class="text"><a href="https://www.linkedin.com/in/dan-mihai-tudor-8baaa9282/"> My
-                                LinkedIn</a></span>
-                    </li>
-                    <li>
-                        <span class="icon"><i class="fa fa-github" aria-hidden="true"></i></span>
-                        <span class="text"><a href="https://github.com/Tudorinho">My GitHub</a></span>
-                    </li>
-                    <li>
-                        <span class="icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
-                        <span class="text">Bucharest, Romania</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="contactInfo education">
-                <h3 class="title">Work Experience</h3>
-                <ul>
-                    <li>
-                        <h5>December 2023 - January 2024</h5>
-                        <h4>PHP Developer Intern</h4>
-                        <h4><a href="https://meditatii.ro/">Meditatii.ro</a></h4>
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        <h5>February 2024 - March 2024</h5>
-                        <h4>Full-Stack Developer Intern</h4>
-                        <h4><a href="https://webitfactory.io/">WebitFactory</a></h4>
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        <h5>July 2024 - present</h5>
-                        <h4>Full-Stack Developer</h4>
-                        <h4><a href="https://webitfactory.io/">WebitFactory</a></h4>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="contactInfo education">
-                <h3 class="title">Education</h3>
-                <ul>
-                    <li>
-                        <h5>2021 - 2024</h5>
-                        <h4>Bachelor Degree in Computer Science</h4>
-                        <h4>University of Bucharest, Faculty of Mathematics and Computer Science</h4>
-                    </li>
-                    <li>
-                        <h5>2013 - 2021</h5>
-                        <h4>Student</h4>
-                        <h4>"Spiru Haret" National College, Tecuci</h4>
-                    </li>
-
-                </ul>
-            </div>
-
-            <div class="contactInfo language">
-                <h3 class="title">Languages</h3>
-                <ul>
-                    <li>
-                        <span class="text">Romanian</span>
-                        <span class="percent">
-                            <div style="width: 100%;"></div>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="text">English</span>
-                        <span class="percent">
-                            <div style="width: 92%;"></div>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="text">Spanish</span>
-                        <span class="percent">
-                            <div style="width: 25%;"></div>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="text">French</span>
-                        <span class="percent">
-                            <div style="width: 15%;"></div>
-                        </span>
-                    </li>
-                </ul>
-            </div>
-
-        </div>
-
-
-
-        <div class="right_side">
-            <div class="about">
-                <h2 class="title2">Profile</h2>
-                <p>
-                    Recent graduate of the University of Bucharest, Faculty of Mathematics and Computer Science, with
-                    one year of hands-on experience as a full-stack developer. During this time, I’ve worked primarily
-                    with technologies such as HTML, CSS, JavaScript, Tailwind, Laravel, PHP, and MySQL.
-                    <br>
-                    I'm passionate about programming and enjoy building clean, efficient, and user-friendly web
-                    applications. My experience so far — both through academic training and real-world development work
-                    — has helped me develop strong skills in problem-solving, debugging, clean code practices, and
-                    understanding how to structure scalable and maintainable applications.
-                    <br>
-                    I consider myself a fast learner, detail-oriented, and a dedicated team player who enjoys
-                    collaborating and constantly improving. I’m always curious to explore new tools, frameworks, and
-                    best practices in the tech world.
+    <main id="main">
+        <section class="hero" id="top" aria-labelledby="name">
+            <div class="hero-text">
+                <h1 id="name">Dan-Mihai <br>Tudor</h1>
+                <p class="hero-role">Full-stack developer in Bucharest, building web applications with Laravel at <a href="https://webitfactory.io/">WebitFactory</a>.</p>
+                <p class="hero-links">
+                    <a class="button" href="mailto:tdm2002dmt@gmail.com">Email me</a>
+                    <a href="https://www.linkedin.com/in/dan-mihai-tudor-8baaa9282/">LinkedIn</a>
+                    <a href="https://github.com/Tudorinho">GitHub</a>
                 </p>
             </div>
-
-            <div class="about skills">
-                <h2 class="title2">Professional Skills</h2>
-                <div class="box">
-                    <h4>HTML</h4>
-                    <div class="percent">
-                        <div style="width: 75%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>CSS</h4>
-                    <div class="percent">
-                        <div style="width: 75%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>Tailwind CSS</h4>
-                    <div class="percent">
-                        <div style="width: 55%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>JavaScript</h4>
-                    <div class="percent">
-                        <div style="width: 60%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>PHP</h4>
-                    <div class="percent">
-                        <div style="width: 75%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>Laravel</h4>
-                    <div class="percent">
-                        <div style="width: 75%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>SQL</h4>
-                    <div class="percent">
-                        <div style="width: 75%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>UI/UX Design(Figma)</h4>
-                    <div class="percent">
-                        <div style="width: 25%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>Java</h4>
-                    <div class="percent">
-                        <div style="width: 60%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>C++</h4>
-                    <div class="percent">
-                        <div style="width: 40%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>Python</h4>
-                    <div class="percent">
-                        <div style="width: 45%;"></div>
-                    </div>
-                </div>
-                <div class="box">
-                    <h4>Linux</h4>
-                    <div class="percent">
-                        <div style="width: 30%;"></div>
-                    </div>
-                </div>
+            <div class="portrait">
+                <img src="assets/dan-tudor.webp" width="1152" height="2048" alt="Dan standing in front of the wrought-iron gate of the Vittoriano monument in Rome">
             </div>
+        </section>
 
-            <div class="about interest">
-                <h2 class="title2">Hobbies/Interests</h2>
-                <ul>
-                    <li><i class="fa fa-futbol-o" aria-hidden="true"></i>Football</li>
-                    <li><i class="fa fa-film" aria-hidden="true"></i>Movies</li>
-                    <li><i class="fa fa-book" aria-hidden="true"></i>Reading</li>
-                    <li><i class="fa fa-users" aria-hidden="true"></i>Socialising</li>
-                    <li><i class="fa fa-gamepad" aria-hidden="true"></i>Gaming</li>
-                    <li><i class="fa fa-headphones" aria-hidden="true"></i>Music</li>
-                    <li><i class="fa fa-heartbeat" aria-hidden="true"></i>Health</li>
-                    <li><i class="fa fa-car" aria-hidden="true"></i>Driving</li>
+        <section class="section" id="experience" aria-labelledby="experience-title">
+            <h2 id="experience-title">Experience and education</h2>
+            <ol class="path">
+                <li>
+                    <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
+                    <p class="when">July 2024 to present</p>
+                    <div class="what">
+                        <h3>Full-stack developer</h3>
+                        <p class="where"><a href="https://webitfactory.io/">WebitFactory</a></p>
+                        <p>I build and maintain web applications, from the database to the interface, with PHP, Laravel, MySQL, JavaScript and Tailwind CSS.</p>
+                    </div>
+                </li>
+                <li>
+                    <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
+                    <p class="when">February to March 2024</p>
+                    <div class="what">
+                        <h3>Full-stack developer intern</h3>
+                        <p class="where"><a href="https://webitfactory.io/">WebitFactory</a></p>
+                    </div>
+                </li>
+                <li>
+                    <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
+                    <p class="when">December 2023 to January 2024</p>
+                    <div class="what">
+                        <h3>PHP developer intern</h3>
+                        <p class="where"><a href="https://meditatii.ro/">Meditatii.ro</a></p>
+                    </div>
+                </li>
+                <li>
+                    <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
+                    <p class="when">2021 to 2024</p>
+                    <div class="what">
+                        <h3>Bachelor’s degree in Computer Science</h3>
+                        <p class="where">University of Bucharest, Faculty of Mathematics and Computer Science</p>
+                    </div>
+                </li>
+                <li>
+                    <svg class="key" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 0v45h42V9H17v22h14V20"/></svg>
+                    <p class="when">2013 to 2021</p>
+                    <div class="what">
+                        <h3>“Spiru Haret” National College</h3>
+                        <p class="where">Tecuci</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="projects" id="projects" aria-labelledby="projects-title">
+            <div class="section">
+                <h2 id="projects-title">Projects</h2>
+                <article class="feature">
+                    <a class="feature-shot" href="https://tudorinho.github.io/guess-the-player/" data-play tabindex="-1" aria-hidden="true">
+                        <img src="assets/guess-the-player.webp" width="1400" height="1438" loading="lazy" alt="">
+                    </a>
+                    <div class="feature-text">
+                        <h3>Guess the Player</h3>
+                        <p>A daily football game. You have six guesses to find a mystery player, and then a coach rates every guess by how many of the 243 players it could rule out.</p>
+                        <p>Laravel imports the players from Wikidata and exports a static site. The game itself runs in the browser, in React and TypeScript.</p>
+                        <p class="feature-links">
+                            <a class="button" href="https://tudorinho.github.io/guess-the-player/" data-play>Play the game</a>
+                            <a href="https://github.com/Tudorinho/guess-the-player">Source code</a>
+                        </p>
+                    </div>
+                </article>
+
+                <h3 class="team-title">Team projects from university</h3>
+                <ul class="team">
+                    <li>
+                        <h4><a href="https://github.com/Tudorinho/Proiect-Blockchain">phoneBase</a></h4>
+                        <p>A decentralised app for buying and selling phones, with Solidity contracts and a React front end.</p>
+                    </li>
+                    <li>
+                        <h4><a href="https://github.com/Tudorinho/e-Shop">e-Shop</a></h4>
+                        <p>A classifieds site on .NET, made by a team of four. I designed and built the interface in HTML and CSS.</p>
+                    </li>
+                    <li>
+                        <h4><a href="https://github.com/Tudorinho/Lakers_Petshop">Lakers Petshop</a></h4>
+                        <p>An object-oriented Java application that manages the animals, stock and customers of a pet shop.</p>
+                    </li>
                 </ul>
-
             </div>
+        </section>
 
+        <section class="section" id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <p class="skills-hint" hidden>Choose a skill to see where I have used it.</p>
+            <div class="skills">
+                <ul class="skill-list">
+                    <li data-skill="webit game meditatii">PHP</li>
+                    <li data-skill="webit game">Laravel</li>
+                    <li data-skill="webit">MySQL</li>
+                    <li data-skill="webit phonebase">JavaScript</li>
+                    <li data-skill="game">TypeScript</li>
+                    <li data-skill="game phonebase">React</li>
+                    <li data-skill="webit game">Tailwind CSS</li>
+                    <li data-skill="webit eshop">HTML and CSS</li>
+                    <li data-skill="petshop">Java</li>
+                </ul>
+                <ul class="places" aria-live="polite">
+                    <li data-place="webit"><strong>WebitFactory</strong> <span>full-stack developer</span></li>
+                    <li data-place="meditatii"><strong>Meditatii.ro</strong> <span>internship</span></li>
+                    <li data-place="game"><strong>Guess the Player</strong> <span>personal project</span></li>
+                    <li data-place="phonebase"><strong>phoneBase</strong> <span>university project</span></li>
+                    <li data-place="eshop"><strong>e-Shop</strong> <span>university project</span></li>
+                    <li data-place="petshop"><strong>Lakers Petshop</strong> <span>university project</span></li>
+                </ul>
+            </div>
+            <dl class="facts">
+                <div><dt>Also familiar with</dt><dd>C++, Python, Linux and Figma</dd></div>
+                <div><dt>Languages</dt><dd>Romanian (native), English (fluent), Spanish and French (basic)</dd></div>
+                <div><dt>Away from work</dt><dd>Football, films, books, games, music and driving</dd></div>
+            </dl>
+        </section>
+    </main>
+
+    <footer class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="section">
+            <h2 id="contact-title">Get in touch</h2>
+            <p class="contact-mail">
+                <a href="mailto:tdm2002dmt@gmail.com">tdm2002dmt@gmail.com</a>
+                <button type="button" data-copy="tdm2002dmt@gmail.com" hidden>Copy address</button>
+            </p>
+            <ul class="contact-links">
+                <li><a href="tel:+40768923615" data-print-text="+40 768 923 615">Phone</a></li>
+                <li><a href="https://www.linkedin.com/in/dan-mihai-tudor-8baaa9282/" data-print-text="linkedin.com/in/dan-mihai-tudor-8baaa9282">LinkedIn</a></li>
+                <li><a href="https://github.com/Tudorinho" data-print-text="github.com/Tudorinho">GitHub</a></li>
+                <li>Bucharest, Romania</li>
+            </ul>
         </div>
+    </footer>
 
-
-
-    </div>
-
+    <dialog class="player" aria-label="Guess the Player">
+        <div class="player-bar">
+            <a href="https://tudorinho.github.io/guess-the-player/" target="_blank" rel="noopener">Open in a new tab</a>
+            <button type="button" data-close>Close</button>
+        </div>
+        <iframe title="Guess the Player"></iframe>
+    </dialog>
 </body>
-
 </html>
