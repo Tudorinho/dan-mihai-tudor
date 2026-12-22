@@ -347,7 +347,7 @@ button {
 
 .picks {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem clamp(1.5rem, 3vw, 3rem);
 }
 
@@ -364,6 +364,11 @@ button {
     box-decoration-break: clone;
     text-decoration: none;
     transition: background-size 0.45s var(--ease);
+}
+
+.picks p {
+    max-width: 32rem;
+    text-wrap: pretty;
 }
 
 .picks a:hover,
@@ -765,7 +770,7 @@ button {
     padding: 3.3em 4.5em;
     background: #fff;
     font-size: var(--em);
-    line-height: 1.38;
+    line-height: 1.35;
 }
 
 .sheet h1 {
@@ -788,7 +793,7 @@ button {
 }
 
 .sheet h2 {
-    margin-top: 1.05em;
+    margin-top: 0.9em;
     color: var(--verdigris);
     font-size: 1.5em;
     font-weight: 700;
@@ -814,7 +819,7 @@ button {
     position: relative;
     display: grid;
     grid-template-columns: 2.4em 14.6em minmax(0, 1fr);
-    padding-bottom: 0.9em;
+    padding-bottom: 0.7em;
     break-inside: avoid;
 }
 
@@ -863,8 +868,8 @@ button {
 
 .done {
     display: grid;
-    gap: 0.3em;
-    margin-top: 0.5em;
+    gap: 0.2em;
+    margin-top: 0.4em;
 }
 
 .done b {
@@ -873,8 +878,8 @@ button {
 
 .sheet-facts {
     display: grid;
-    gap: 0.15em;
-    margin-top: 0.5em;
+    gap: 0.08em;
+    margin-top: 0.4em;
 }
 
 .sheet-facts div {
