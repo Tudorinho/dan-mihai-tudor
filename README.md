@@ -9,7 +9,7 @@ My personal site: who I am, what I build, and my CV.
 | [Home](https://tudorinho.github.io/dan-mihai-tudor/) | A short introduction and a few chosen projects |
 | [Projects](https://tudorinho.github.io/dan-mihai-tudor/projects/) | Every project, and what it is built with |
 | [Skills](https://tudorinho.github.io/dan-mihai-tudor/skills/) | What I work with, and where I used it |
-| [About me](https://tudorinho.github.io/dan-mihai-tudor/about/) | How I got here, from school to my current job |
+| [About me](https://tudorinho.github.io/dan-mihai-tudor/about-me/) | How I got here, from school to my current job |
 | [CV](https://tudorinho.github.io/dan-mihai-tudor/cv/) | A one-page CV that can be saved as PDF |
 
 It is plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Pages serves the `main` branch as it is.
