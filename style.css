@@ -310,7 +310,7 @@ h1 {
     content: "";
     position: absolute;
     top: 2.75rem;
-    bottom: 0;
+    bottom: -1px;
     left: 0;
     width: 6px;
     background: var(--verdigris);
@@ -339,18 +339,6 @@ h1 {
 .what p + p {
     max-width: 38rem;
     margin-top: 0.75rem;
-}
-
-.built {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
-    margin-top: 1.75rem;
-}
-
-.built h4 {
-    font-size: inherit;
-    font-weight: 700;
 }
 
 @supports (animation-timeline: view()) {
@@ -387,12 +375,58 @@ h1 {
     background: #fff;
 }
 
+.group-title {
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+    font-weight: 550;
+    color: var(--iron-soft);
+}
+
+h2 + .group-title {
+    margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    margin-top: 1.5rem;
+}
+
+.work-main h4,
+.feature-text h4 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.work-main p {
+    max-width: 36rem;
+}
+
+.work-main p + p {
+    margin-top: 1rem;
+}
+
+.work-more {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+}
+
+.work-more h4 {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
 .feature {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+    margin-top: 1.5rem;
 }
 
 .feature-shot {
@@ -414,19 +448,8 @@ h1 {
     transform: translateY(-22%);
 }
 
-.feature-text h3 {
-    margin-bottom: 1rem;
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
-    font-weight: 650;
-    letter-spacing: -0.01em;
-}
-
 .feature-text p + p:not(.feature-links) {
     margin-top: 1rem;
-}
-
-.team-title {
-    margin-top: clamp(4rem, 8vw, 6.5rem);
 }
 
 .team {
@@ -653,12 +676,12 @@ h1 {
         font-size: clamp(3.75rem, 19vw, 8rem);
     }
 
+    .work,
     .feature,
     .skills {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .built,
     .team,
     .facts {
         grid-template-columns: minmax(0, 1fr);
@@ -835,17 +858,19 @@ h1 {
         color: var(--verdigris);
     }
 
-    h3,
-    .feature-text h3 {
+    h3 {
         margin: 0;
         font-size: 11.5pt;
     }
 
     .path,
-    .feature,
-    .team,
     .skills {
         margin-top: 6pt;
+    }
+
+    .feature,
+    .team {
+        margin-top: 0;
     }
 
     .path > li {
@@ -864,29 +889,43 @@ h1 {
         padding: 0;
     }
 
-    .what p + p,
-    .feature-text p + p:not(.feature-links) {
+    .what p + p {
         max-width: none;
         margin-top: 2pt;
     }
 
-    .built {
+    .work,
+    .work-more {
         display: block;
-        margin-top: 2pt;
+        margin: 0;
     }
 
-    .built li {
-        margin-top: 2pt;
+    .work-main p {
+        max-width: none;
     }
 
-    .built h4,
-    .built p,
+    .work-main h4,
+    .work-more h4,
+    .feature-text h4,
+    .team h4 {
+        margin: 0;
+        font-size: inherit;
+        font-weight: 700;
+        line-height: inherit;
+        letter-spacing: 0;
+    }
+
+    .work h4,
+    .work p,
+    .feature-text h4,
+    .feature-text p:not(.feature-links),
     .team h4,
     .team p {
         display: inline;
     }
 
-    .built h4::after,
+    .work h4::after,
+    .feature-text h4::after,
     .team h4::after {
         content: ": ";
     }
@@ -896,8 +935,14 @@ h1 {
         display: block;
     }
 
-    .team-title {
-        margin-top: 9pt;
+    .group-title,
+    h2 + .group-title {
+        margin-top: 6pt;
+        font-size: 10pt;
+    }
+
+    .work-more li {
+        margin-top: 3pt;
     }
 
     .team {
@@ -906,11 +951,6 @@ h1 {
 
     .team li {
         margin-top: 3pt;
-    }
-
-    .team h4 {
-        margin: 0;
-        font-size: inherit;
     }
 
     .skill-list {

@@ -22,4 +22,6 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
+After changing `style.css` or `script.js`, run `./version.sh` so that returning visitors get the new file instead of a cached one.
+
 The typeface is [Ysabeau Office](https://github.com/CatharsisFonts/Ysabeau), under the SIL Open Font License.

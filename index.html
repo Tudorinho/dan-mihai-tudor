@@ -16,8 +16,8 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/dan-tudor.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=004b7e8d">
+    <script src="script.js?v=335d4771" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -60,32 +60,6 @@
                         <h3>Full-stack developer</h3>
                         <p class="where"><a href="https://webitfactory.io/">WebitFactory</a></p>
                         <p>I build and maintain web applications, from the database to the interface, mostly with Laravel, Livewire and Filament.</p>
-                        <ul class="built">
-                            <li>
-                                <h4>CRM and invoicing platform</h4>
-                                <p>A modular, multi-tenant application with contacts, sales, invoicing and a set of modules for construction companies.</p>
-                            </li>
-                            <li>
-                                <h4>Integrations</h4>
-                                <p>WhatsApp, Telegram, SmartBill, The Marketer and e-Factura, Romania’s national e-invoicing system.</p>
-                            </li>
-                            <li>
-                                <h4>Automation and AI</h4>
-                                <p>Workflows that replace manual steps, and a Telegram bot that reads a photo of a business card with AI and saves the contact in the CRM.</p>
-                            </li>
-                            <li>
-                                <h4>Online paint shop</h4>
-                                <p>Rebuilt in Laravel from an old Yii and PHP codebase, including the catalogue, orders and admin panel.</p>
-                            </li>
-                            <li>
-                                <h4>Product aggregator</h4>
-                                <p>Collects product data from other websites through web scraping.</p>
-                            </li>
-                            <li>
-                                <h4>Internal company application</h4>
-                                <p>Manages the company’s own data in one place.</p>
-                            </li>
-                        </ul>
                     </div>
                 </li>
                 <li>
@@ -134,12 +108,38 @@
         <section class="projects" id="projects" aria-labelledby="projects-title">
             <div class="section">
                 <h2 id="projects-title">Projects</h2>
+
+                <h3 class="group-title">Work projects at WebitFactory</h3>
+                <div class="work">
+                    <article class="work-main">
+                        <h4>CRM and invoicing platform</h4>
+                        <p>A modular, multi-tenant application with contacts, sales, invoicing and a set of modules for construction companies.</p>
+                        <p>I have built integrations with WhatsApp, Telegram, SmartBill, The Marketer and e‑Factura, Romania’s national e-invoicing system.</p>
+                        <p>I also automate workflows, some of them with AI. One example is a Telegram bot that reads a photo of a business card and saves the contact in the CRM.</p>
+                    </article>
+                    <ul class="work-more">
+                        <li>
+                            <h4>Paint shop</h4>
+                            <p>An online shop rebuilt in Laravel from an old Yii and PHP codebase, including the catalogue, orders and admin panel.</p>
+                        </li>
+                        <li>
+                            <h4>Price comparison site</h4>
+                            <p>A web scraper collects prices from different websites, and the site shows them side by side for each product.</p>
+                        </li>
+                        <li>
+                            <h4>Internal company application</h4>
+                            <p>Manages the company’s own data in one place.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3 class="group-title">Personal project</h3>
                 <article class="feature">
                     <a class="feature-shot" href="https://tudorinho.github.io/guess-the-player/" data-play tabindex="-1" aria-hidden="true">
                         <img src="assets/guess-the-player.webp" width="1400" height="1438" loading="lazy" alt="">
                     </a>
                     <div class="feature-text">
-                        <h3>Guess the Player</h3>
+                        <h4>Guess the Player</h4>
                         <p>A daily football game. You have six guesses to find a mystery player, and then a coach rates every guess by how many of the 243 players it could rule out.</p>
                         <p>Laravel imports the players from Wikidata and exports a static site. The game itself runs in the browser, in React and TypeScript.</p>
                         <p class="feature-links">
@@ -149,7 +149,7 @@
                     </div>
                 </article>
 
-                <h3 class="team-title">Team projects from university</h3>
+                <h3 class="group-title">Team projects from university</h3>
                 <ul class="team">
                     <li>
                         <h4><a href="https://github.com/Tudorinho/Proiect-Blockchain">phoneBase</a></h4>
@@ -192,8 +192,8 @@
                 </ul>
                 <ul class="places" aria-live="polite">
                     <li data-place="crm"><strong>CRM platform</strong> <span>WebitFactory</span></li>
-                    <li data-place="shop"><strong>Online paint shop</strong> <span>WebitFactory</span></li>
-                    <li data-place="aggregator"><strong>Product aggregator</strong> <span>WebitFactory</span></li>
+                    <li data-place="shop"><strong>Paint shop</strong> <span>WebitFactory</span></li>
+                    <li data-place="aggregator"><strong>Price comparison site</strong> <span>WebitFactory</span></li>
                     <li data-place="meditatii"><strong>Meditatii.ro</strong> <span>internship</span></li>
                     <li data-place="game"><strong>Guess the Player</strong> <span>personal project</span></li>
                     <li data-place="phonebase"><strong>phoneBase</strong> <span>university project</span></li>
