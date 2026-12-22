@@ -16,7 +16,7 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/dan-tudor.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="style.css?v=a35e86ee">
+    <link rel="stylesheet" href="style.css?v=368a4c9e">
     <script src="script.js?v=2d81a793" defer></script>
 </head>
 <body>
@@ -49,40 +49,91 @@
         </section>
 
         <section class="section now" aria-labelledby="now-title">
-            <h2 id="now-title">What I work on</h2>
+            <h2 id="now-title">What I’m working on now</h2>
             <div class="now-text">
-                <p>I build and maintain web applications, from the database to the interface. These days that is mostly a CRM and invoicing platform: its invoices, its modules for construction companies and the services it connects to.</p>
-                <p>I have a degree in Computer Science from the University of Bucharest, and since September 2026 I have been studying there for a master’s in business administration.</p>
+                <p>A CRM and invoicing platform at WebitFactory. Companies keep their contacts and deals in it, send their invoices from it and switch on the modules they need. I work on it from the database to the interface.</p>
+                <p class="more"><a href="projects/#crm">More about this project</a></p>
             </div>
+            <dl class="parts">
+                <div>
+                    <dt>Invoicing</dt>
+                    <dd>Invoices connected to SmartBill and to e‑Factura, Romania’s national e‑invoicing system.</dd>
+                </div>
+                <div>
+                    <dt>Construction</dt>
+                    <dd>Modules for building sites, planning, procurement, stock, timesheets and quality checks.</dd>
+                </div>
+                <div>
+                    <dt>Integrations</dt>
+                    <dd>WhatsApp, Telegram and The Marketer, with the slow tasks running in the background.</dd>
+                </div>
+                <div>
+                    <dt>AI</dt>
+                    <dd>A Telegram bot that reads a photo of a business card and saves the contact in the CRM.</dd>
+                </div>
+            </dl>
+            <h3 class="group-title">Also at WebitFactory</h3>
             <ul class="picks">
                 <li>
-                    <h3><a href="projects/#crm">CRM and invoicing platform</a></h3>
-                    <p>Invoicing, construction modules, integrations and a Telegram bot that saves contacts from photos of business cards.</p>
-                </li>
-                <li>
-                    <h3><a href="projects/#paint-shop">Paint shop</a></h3>
+                    <h4><a href="projects/#paint-shop">Paint shop</a></h4>
                     <p>An online shop rebuilt in Laravel, with a calculator for how much paint a surface needs.</p>
                 </li>
                 <li>
-                    <h3><a href="projects/#prices">Price comparison site</a></h3>
+                    <h4><a href="projects/#prices">Price comparison site</a></h4>
                     <p>A scraper that collects prices from many vendors, and a page to filter, sort and compare them.</p>
                 </li>
+                <li>
+                    <h4><a href="projects/#internal">Internal company application</a></h4>
+                    <p>A document library with access rights, a wiki, leave requests and the monthly leave report.</p>
+                </li>
             </ul>
-            <p class="more"><a href="projects/">All projects</a></p>
         </section>
 
-        <section class="game" aria-labelledby="game-title">
-            <div class="game-text">
-                <h2 id="game-title">Guess the Football Player</h2>
-                <p>A daily game I made in my own time. Find the mystery player in six guesses, then see how good each guess really was.</p>
-                <p class="feature-links">
-                    <a class="button" href="https://tudorinho.github.io/guess-the-football-player/" target="_blank" rel="noopener" data-play>Play the game</a>
-                    <a href="projects/#game">How I built it</a>
-                </p>
+        <section class="toolbox" aria-labelledby="toolbox-title">
+            <div class="section">
+                <h2 id="toolbox-title">What I work with</h2>
+                <div>
+                    <ul class="skill-list">
+                        <li>Laravel</li>
+                        <li>Livewire</li>
+                        <li>Filament</li>
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>Tailwind CSS</li>
+                        <li>PostgreSQL</li>
+                        <li>MySQL</li>
+                        <li>Redis</li>
+                        <li>API integrations</li>
+                        <li>AI features</li>
+                    </ul>
+                    <p>I have a degree in Computer Science from the University of Bucharest, and since September 2026 I have been studying there for a master’s in business administration.</p>
+                    <p class="more"><a href="projects/#skills">All my skills, and where I used them</a></p>
+                </div>
             </div>
-            <a class="game-shot" href="https://tudorinho.github.io/guess-the-football-player/" target="_blank" rel="noopener" data-play tabindex="-1" aria-hidden="true">
-                <img src="assets/guess-the-football-player.webp" width="1400" height="1438" loading="lazy" alt="">
-            </a>
+        </section>
+
+        <section class="section own" aria-labelledby="own-title">
+            <h2 id="own-title">And a game, in my own time</h2>
+            <p class="own-text">Away from work I like football, so the project I made for myself is a football game. There is a new player to find every day.</p>
+            <div class="game">
+                <div class="game-text">
+                    <h3>Guess the Football Player</h3>
+                    <p>You have six guesses. After each one, the colours show what your player has in common with the answer:</p>
+                    <ul class="clues">
+                        <li class="clue-same">Same nation</li>
+                        <li class="clue-close">Close in age</li>
+                        <li class="clue-other">Another club</li>
+                    </ul>
+                    <p>At the end, a coach tells you how good each guess really was.</p>
+                    <p class="feature-links">
+                        <a class="button" href="https://tudorinho.github.io/guess-the-football-player/" target="_blank" rel="noopener" data-play>Play the game</a>
+                        <a href="projects/#game">How I built it</a>
+                    </p>
+                </div>
+                <a class="game-shot" href="https://tudorinho.github.io/guess-the-football-player/" target="_blank" rel="noopener" data-play tabindex="-1" aria-hidden="true">
+                    <img src="assets/guess-the-football-player.webp" width="1400" height="1438" loading="lazy" alt="">
+                </a>
+            </div>
         </section>
     </main>
 
