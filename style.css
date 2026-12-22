@@ -893,11 +893,7 @@ button {
     }
 }
 
-/* Projects */
-
-.projects {
-    background: #fff;
-}
+/* Headings shared by the inner pages */
 
 .page-title {
     font-size: clamp(3.25rem, 8vw, 6.5rem);
@@ -914,14 +910,6 @@ button {
     text-wrap: pretty;
 }
 
-.projects > .section {
-    padding-top: clamp(3rem, 7vw, 6rem);
-}
-
-.projects [id] {
-    scroll-margin-top: 1.5rem;
-}
-
 .group-title {
     margin-top: clamp(4rem, 8vw, 6.5rem);
     font-size: 1.625rem;
@@ -931,134 +919,9 @@ button {
     color: var(--iron-soft);
 }
 
-.work {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 2.5rem clamp(2rem, 5vw, 5rem);
-    margin-top: 1.5rem;
-}
-
-.work-main h3,
-.feature-text h3 {
-    margin-bottom: 1rem;
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
-    font-weight: 650;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-}
-
-.work-main p {
-    max-width: 36rem;
-}
-
-.work-main p + p {
-    margin-top: 1rem;
-}
-
-.uses {
-    display: grid;
-    gap: 0.6rem;
-    max-width: 36rem;
-    margin-block: 0.6rem 1rem;
-}
-
-.uses b {
-    font-weight: 700;
-}
-
-.work-more {
-    display: grid;
-    align-content: start;
-    gap: 1.75rem;
-}
-
-.work-more h3 {
-    margin-bottom: 0.25rem;
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-.tech a {
-    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
-    text-decoration-thickness: 1px;
-}
-
-.tech a:hover {
-    text-decoration-color: currentColor;
-}
-
-.tech {
-    color: var(--verdigris);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    text-wrap: pretty;
-}
-
-.work-more .tech,
-.team .tech {
-    margin-top: 0.4rem;
-}
-
-.feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 5rem);
-    margin-top: 1.5rem;
-}
-
-.feature + .feature {
-    margin-top: clamp(3.5rem, 7vw, 6rem);
-}
-
-.feature:nth-of-type(even) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-}
-
-.feature-shot {
-    display: block;
-    overflow: hidden;
-    aspect-ratio: 5 / 4;
-    background: #2143b8;
-}
-
-.feature-shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform 2.4s var(--ease);
-}
-
-.feature:nth-of-type(even) .feature-shot {
-    order: 1;
-}
-
-#croi .feature-shot {
-    aspect-ratio: 1.12;
-    background: #3a0a14;
-}
-
 /* The screenshot is taller than its frame: pointing at the project scrolls it to the end. */
-.feature:has([data-play]:hover, [data-play]:focus-visible) img,
 .game:has([data-play]:hover, [data-play]:focus-visible) img {
     transform: translateY(-22%);
-}
-
-.feature-text p + p:not(.feature-links) {
-    margin-top: 1rem;
-}
-
-.team {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem clamp(2rem, 4vw, 4rem);
-    margin-top: 1.5rem;
-}
-
-.team h3 {
-    margin-bottom: 0.35rem;
-    font-size: 1.25rem;
-    font-weight: 700;
 }
 
 /* Skills */
@@ -1490,13 +1353,10 @@ button {
         font-size: clamp(3.75rem, 19vw, 8rem);
     }
 
-    .work,
-    .feature,
     .skills {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .team,
     .now,
     .toolbox > .section,
     .own,
@@ -1507,8 +1367,7 @@ button {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .store .game-text,
-    .feature:nth-of-type(even) .feature-shot {
+    .store .game-text {
         order: 0;
     }
 

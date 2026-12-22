@@ -7,7 +7,7 @@ My personal site: who I am, what I build, and my CV.
 | Page | What is there |
 | --- | --- |
 | [Home](https://tudorinho.github.io/dan-mihai-tudor/) | A short introduction, my work and personal projects, and a few words about me |
-| [Projects](https://tudorinho.github.io/dan-mihai-tudor/projects/) | Every project, and what it is built with |
+| [Projects](https://tudorinho.github.io/dan-mihai-tudor/projects/) | Every project, a small demo of it, and what it is built with |
 | [Skills](https://tudorinho.github.io/dan-mihai-tudor/skills/) | What I work with, and where I used it |
 | [About me](https://tudorinho.github.io/dan-mihai-tudor/about-me/) | How I got here, from school to my current job, and my hobbies |
 | [CV](https://tudorinho.github.io/dan-mihai-tudor/cv/) | A one-page CV that can be saved as PDF |
@@ -17,6 +17,7 @@ It is plain HTML, CSS and JavaScript, with no framework and no build step. GitHu
 - The opening shot moves in on the portrait with CSS alone, using container units to keep me in frame on any screen.
 - _Guess the Football Player_ can be played without leaving the page.
 - Pointing at _Croi_ opens the three doors of the store, one for each cut, in the same typeface as in the store.
+- _Projects_ opens with a shelf of books, one for each project. Every work project has a small working demo with invented data, because the applications themselves are private.
 - Logos are drawn as outlines before they fill in. On the home page, pointing at one lists the projects where I used it.
 - Projects and skills link to each other: a technology on a project opens that skill, and a skill shows its projects.
 - The hobbies on _About me_ are drawn in SVG and moved by a small script. The step sequencer makes its sounds with the Web Audio API, without any audio files.
