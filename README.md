@@ -8,6 +8,7 @@ My personal site: who I am, what I build, and my CV.
 | --- | --- |
 | [Home](https://tudorinho.github.io/dan-mihai-tudor/) | A short introduction and a few chosen projects |
 | [Projects](https://tudorinho.github.io/dan-mihai-tudor/projects/) | Every project, and the skills behind them |
+| [About](https://tudorinho.github.io/dan-mihai-tudor/about/) | How I got here, from school to my current job |
 | [CV](https://tudorinho.github.io/dan-mihai-tudor/cv/) | A one-page CV that can be saved as PDF |
 
 It is plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Pages serves the `main` branch as it is.
@@ -27,6 +28,6 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
-After changing `style.css` or `script.js`, run `./version.sh` so that returning visitors get the new file instead of a cached one. The header and the footer are repeated in each page: change them in all three.
+After changing `style.css` or `script.js`, run `./version.sh` so that returning visitors get the new file instead of a cached one. The header and the footer are repeated in each page: change them in all four.
 
 The typeface is [Ysabeau Office](https://github.com/CatharsisFonts/Ysabeau), under the SIL Open Font License.

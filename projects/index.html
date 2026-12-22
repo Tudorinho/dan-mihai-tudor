@@ -15,7 +15,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=97e911e8">
+    <link rel="stylesheet" href="../style.css?v=92add3cf">
     <script src="../script.js?v=2d81a793" defer></script>
 </head>
 <body>
@@ -26,6 +26,7 @@
         <nav aria-label="Pages">
             <a href="../">Home</a>
             <a href="../projects/" aria-current="page">Projects</a>
+            <a href="../about/">About</a>
             <a href="../cv/">CV</a>
         </nav>
     </header>
@@ -34,9 +35,9 @@
         <div class="projects">
             <div class="section">
                 <h1 class="page-title">Projects</h1>
-                <p class="page-intro">The applications I work on at WebitFactory, a game I made in my own time and three team projects from university.</p>
+                <p class="page-intro">The applications I work on at WebitFactory, two projects I made in my own time and three team projects from university.</p>
 
-                <h2 class="group-title">Personal project</h2>
+                <h2 class="group-title">Personal projects</h2>
                 <article class="feature" id="game">
                     <a class="feature-shot" href="https://tudorinho.github.io/guess-the-football-player/" target="_blank" rel="noopener" data-play tabindex="-1" aria-hidden="true">
                         <img src="../assets/guess-the-football-player.webp" width="1400" height="1438" loading="lazy" alt="">
@@ -52,8 +53,24 @@
                         </p>
                     </div>
                 </article>
+                <article class="feature feature-turned" id="croi">
+                    <a class="feature-shot" href="https://tudorinho.github.io/croi/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="../assets/croi.webp" width="1400" height="1250" loading="lazy" alt="">
+                    </a>
+                    <div class="feature-text">
+                        <h3>Croi</h3>
+                        <p>A demo clothing store with 53 products, search, filters, a bag and a checkout. The brand is invented and nothing is for sale.</p>
+                        <p>“Croi” is Romanian for the cut of a garment. Every product is loose, regular or slim, and its name is set as wide or as narrow as its cut.</p>
+                        <p>Next.js exports it as static pages, so it needs no server and no database. The bag stays in the visitor’s browser.</p>
+                        <p class="tech">Next.js, React, TypeScript, Tailwind CSS, Motion, Zustand</p>
+                        <p class="feature-links">
+                            <a class="button" href="https://tudorinho.github.io/croi/" target="_blank" rel="noopener">Visit the store</a>
+                            <a href="https://github.com/Tudorinho/croi" target="_blank" rel="noopener">Source code</a>
+                        </p>
+                    </div>
+                </article>
 
-                <h2 class="group-title">Work projects at WebitFactory</h2>
+                <h2 class="group-title" id="work">Work projects at WebitFactory</h2>
                 <div class="work">
                     <article class="work-main" id="crm">
                         <h3>CRM and invoicing platform</h3>
@@ -92,7 +109,7 @@
                     </ul>
                 </div>
 
-                <h2 class="group-title">Team projects from university</h2>
+                <h2 class="group-title" id="university">Team projects from university</h2>
                 <ul class="team">
                     <li>
                         <h3><a href="https://github.com/Tudorinho/Proiect-Blockchain" target="_blank" rel="noopener">phoneBase</a></h3>
@@ -130,10 +147,11 @@
                     <h3>Front end</h3>
                     <ul class="skill-list">
                         <li data-skill="crm shop internal phonebase eshop">JavaScript</li>
-                        <li data-skill="prices game">TypeScript</li>
-                        <li data-skill="prices game phonebase">React</li>
+                        <li data-skill="prices game croi">TypeScript</li>
+                        <li data-skill="prices game croi phonebase">React</li>
+                        <li data-skill="croi">Next.js</li>
                         <li data-skill="prices">Inertia</li>
-                        <li data-skill="crm erp shop prices game">Tailwind CSS</li>
+                        <li data-skill="crm erp shop prices game croi">Tailwind CSS</li>
                         <li data-skill="internal">Bootstrap</li>
                         <li data-skill="crm shop prices internal eshop">HTML and CSS</li>
                     </ul>
@@ -171,6 +189,7 @@
                     <li data-place="internal"><strong>Internal application</strong> <span>WebitFactory</span></li>
                     <li data-place="meditatii"><strong>Meditatii.ro</strong> <span>internship</span></li>
                     <li data-place="game"><strong>Guess the Football Player</strong> <span>personal project</span></li>
+                    <li data-place="croi"><strong>Croi</strong> <span>personal project</span></li>
                     <li data-place="phonebase"><strong>phoneBase</strong> <span>university project</span></li>
                     <li data-place="eshop"><strong>e-Shop</strong> <span>university project</span></li>
                     <li data-place="petshop"><strong>Lakers Petshop</strong> <span>university project</span></li>

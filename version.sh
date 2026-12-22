@@ -5,5 +5,5 @@ set -e
 cd "$(dirname "$0")"
 for file in style.css script.js; do
     hash=$(git hash-object "$file" | cut -c1-8)
-    perl -pi -e "s/((?:\.\.\/)?\Q$file\E)(\?v=[0-9a-f]+)?\"/\$1?v=$hash\"/" index.html projects/index.html cv/index.html
+    perl -pi -e "s/((?:\.\.\/)?\Q$file\E)(\?v=[0-9a-f]+)?\"/\$1?v=$hash\"/" index.html projects/index.html about/index.html cv/index.html
 done

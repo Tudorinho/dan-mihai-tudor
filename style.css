@@ -478,6 +478,192 @@ button {
     transition: transform 2.4s var(--ease);
 }
 
+.store {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    background: #3a0a14;
+}
+
+.store .game-text {
+    order: 1;
+}
+
+.store .button {
+    color: #3a0a14;
+}
+
+/* Home: how I got here, as one horizontal line with a key at every stop */
+
+.so-far {
+    background: var(--sky);
+}
+
+.stops {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block: clamp(2rem, 4vw, 3.5rem) 2rem;
+}
+
+.stops li {
+    position: relative;
+    padding-right: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.stops li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 2.75rem;
+    height: 6px;
+    background: var(--verdigris);
+}
+
+.stops .key,
+.journey .key {
+    width: 3rem;
+    height: 3rem;
+}
+
+.stops .step-when {
+    margin-top: 0.9rem;
+}
+
+.step-when {
+    color: var(--iron-soft);
+}
+
+.so-far .step-when {
+    color: inherit;
+}
+
+/* About */
+
+.about-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    background: #fff;
+}
+
+.about-intro {
+    align-self: end;
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem) var(--edge);
+}
+
+/* The same photo as on the home page, close up. */
+.about-photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1.05;
+    max-height: 40rem;
+    width: 100%;
+    background: var(--marble);
+}
+
+.about-photo img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: auto;
+    transform: translate(-26%, -31.5%);
+}
+
+/* One line, turning into the gate's key pattern at every stop. */
+.journey {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.journey > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 16.5rem) minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.journey > li:last-child {
+    padding-bottom: 0;
+}
+
+.journey > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 2.75rem;
+    bottom: -1px;
+    left: 0;
+    width: 6px;
+    background: var(--verdigris);
+    transform-origin: 0 0;
+}
+
+.journey .step-when {
+    padding-top: 0.25rem;
+}
+
+.step {
+    max-width: 42rem;
+}
+
+.step-where {
+    font-weight: 600;
+}
+
+.step-where ~ p:not(.more) {
+    margin-top: 0.75rem;
+    text-wrap: pretty;
+}
+
+.step .more {
+    margin-top: 0.75rem;
+}
+
+.journey .key,
+.stops .key {
+    animation: none;
+}
+
+.journey .key path {
+    stroke-dasharray: 1;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .journey .key path {
+            animation: draw linear both;
+            animation-timeline: view();
+            animation-range: entry 60% cover 26%;
+        }
+
+        .journey > li:not(:last-child)::before {
+            animation: grow linear both;
+            animation-timeline: view();
+            animation-range: cover 14% cover 45%;
+        }
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+.facts {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.facts dt {
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.facts dd {
+    max-width: 38rem;
+}
+
 /* Projects */
 
 .projects {
@@ -583,6 +769,14 @@ button {
     margin-top: 1.5rem;
 }
 
+.feature + .feature {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.feature-turned {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
 .feature-shot {
     display: block;
     overflow: hidden;
@@ -595,6 +789,12 @@ button {
     width: 100%;
     height: auto;
     transition: transform 2.4s var(--ease);
+}
+
+.feature-turned .feature-shot {
+    order: 1;
+    aspect-ratio: 1.12;
+    background: #3a0a14;
 }
 
 /* The screenshot is taller than its frame: pointing at the project scrolls it to the end. */
@@ -673,7 +873,8 @@ button {
 .places li {
     position: relative;
     display: grid;
-    grid-template-columns: 14.5rem 1fr;
+    grid-template-columns: minmax(0, 14.5rem) minmax(9.25rem, 1fr);
+    column-gap: 0.75rem;
     padding-block: 0.55rem;
     transition: transform 0.45s var(--ease), color 0.3s;
 }
@@ -998,8 +1199,37 @@ button {
     .toolbox > .section,
     .own,
     .game,
-    .picks {
+    .picks,
+    .about-head {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .store .game-text,
+    .feature-turned .feature-shot {
+        order: 0;
+    }
+
+    .about-intro {
+        padding-right: var(--edge);
+    }
+
+    .journey > li {
+        grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .step {
+        grid-column: 2;
+        margin-top: 0.25rem;
+    }
+
+    /* The line turns downwards. */
+    .stops {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .stops li:not(:last-child)::before {
+        right: 0;
     }
 
     .parts {
@@ -1035,6 +1265,11 @@ button {
 
     .bar nav {
         gap: 1.1rem;
+    }
+
+    /* The name leads home too. */
+    .bar nav a:first-child {
+        display: none;
     }
 }
 
