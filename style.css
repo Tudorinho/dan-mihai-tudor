@@ -625,6 +625,60 @@ h2 + .group-title {
     margin-top: 3rem;
 }
 
+/* Game window */
+
+.player {
+    width: min(76rem, 100vw - 2rem);
+    height: min(56rem, 100dvh - 2rem);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: var(--iron);
+    color: var(--mist);
+}
+
+.player[open] {
+    display: flex;
+    flex-direction: column;
+    animation: open-window 0.45s var(--ease);
+}
+
+.player::backdrop {
+    background: rgb(30 48 43 / 0.7);
+}
+
+@keyframes open-window {
+    from {
+        clip-path: inset(48% 20%);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+.player-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 1.25rem 0.8rem;
+}
+
+.player :focus-visible {
+    outline-color: var(--sky);
+}
+
+.player-bar button {
+    font-weight: 700;
+}
+
+.player iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #edf2fb;
+}
+
 @media (max-width: 56rem) {
     .hero {
         display: flex;
@@ -732,6 +786,7 @@ h2 + .group-title {
     .feature-links,
     .skills-hint,
     .places,
+    .player,
     .key,
     .contact h2,
     .contact button,
