@@ -16,6 +16,7 @@ It is plain HTML, CSS and JavaScript, with no framework and no build step. GitHu
 
 - The opening shot moves in on the portrait with CSS alone, using container units to keep me in frame on any screen.
 - _Guess the Football Player_ can be played without leaving the page.
+- Logos are drawn as outlines before they fill in. On the home page, pointing at one lists the projects where I used it.
 - Projects and skills link to each other: a technology on a project opens that skill, and a skill shows its projects.
 - The CV is laid out as an A4 sheet measured in `em`, so the screen and the PDF show the same page. _Save as PDF_ prints it.
 
@@ -31,4 +32,4 @@ Then open http://localhost:8000.
 
 After changing `style.css` or `script.js`, run `./version.sh` so that returning visitors get the new file instead of a cached one. The header and the footer are repeated in each page: change them in all five.
 
-The typeface is [Ysabeau Office](https://github.com/CatharsisFonts/Ysabeau), under the SIL Open Font License.
+The logos come from [Simple Icons](https://simpleicons.org) and belong to their owners. The typeface is [Ysabeau Office](https://github.com/CatharsisFonts/Ysabeau), under the SIL Open Font License.
