@@ -6,6 +6,15 @@
     font-display: swap;
 }
 
+/* The typeface of the Croi store. */
+@font-face {
+    font-family: "Anybody";
+    src: url("assets/anybody.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 50% 150%;
+    font-display: swap;
+}
+
 :root {
     --sky: #c5d8ef;
     --mist: #f4f7fb;
@@ -301,6 +310,11 @@ button {
     gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 6vw, 6rem);
 }
 
+/* The personal projects follow on the same background. */
+.now {
+    padding-bottom: clamp(1rem, 2vw, 2rem);
+}
+
 .now-text,
 .own-text {
     max-width: 44rem;
@@ -584,16 +598,114 @@ button {
     color: #3a0a14;
 }
 
-/* Home: how I got here, as one horizontal line with a key at every stop */
+/* Croi: the doors of the store's first page, laid over a screenshot without them. They open as they do
+   in the store: the open one takes the room its cut needs, and its name fills it. */
+
+.store .game-shot,
+#croi .feature-shot {
+    position: relative;
+}
+
+.doors {
+    --cut: cubic-bezier(0.76, 0, 0.18, 1);
+    position: absolute;
+    top: 8%;
+    left: 2.6%;
+    display: flex;
+    gap: 0.6%;
+    width: 94.8%;
+    /* The screenshot is as wide as the frame, and 1250 pixels tall for every 1400 across. */
+    aspect-ratio: 1327.2 / 1134;
+}
+
+.door {
+    position: relative;
+    flex: 1 1 0;
+    overflow: hidden;
+    min-width: 0;
+    container-type: size;
+    transition: flex-grow 0.9s var(--cut);
+}
+
+.doors[data-open="loose"] .door-loose { flex-grow: 2.7; }
+.doors[data-open="regular"] .door-regular { flex-grow: 2; }
+.doors[data-open="slim"] .door-slim { flex-grow: 1.45; }
+
+.doors .door img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: none;
+}
+
+.door b {
+    position: absolute;
+    inset: auto 0 0;
+    padding-bottom: 0.06em;
+    color: #3a0a14;
+    font: 750 20cqw/0.86 "Anybody", sans-serif;
+    font-stretch: 150%;
+    letter-spacing: -0.045em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.door-regular b {
+    font-size: 22.6cqw;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+}
+
+.door-slim b {
+    color: #ffbfd0;
+    font-size: 84cqw;
+    font-stretch: 50%;
+    letter-spacing: 0;
+}
+
+/* The name of the project is cut like the door that is open. */
+.store h3,
+#croi h3 {
+    font-family: "Anybody", sans-serif;
+    font-stretch: 150%;
+    font-weight: 750;
+    transition: font-stretch 0.9s cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+:is(.store, #croi):has([data-open="regular"]) h3 {
+    font-stretch: 100%;
+}
+
+:is(.store, #croi):has([data-open="slim"]) h3 {
+    font-stretch: 50%;
+    letter-spacing: 0.01em;
+}
+
+/* Home: about me, with my path as one horizontal line and a key at every stop */
 
 .so-far {
     background: var(--sky);
 }
 
+.so-far > .section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.so-far-text > p:first-child {
+    max-width: 44rem;
+    font-size: clamp(1.375rem, 1.9vw, 1.625rem);
+    line-height: 1.42;
+    text-wrap: pretty;
+}
+
 .stops {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-block: clamp(2rem, 4vw, 3.5rem) 2rem;
+    grid-column: 1 / -1;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
 .stops li {
@@ -1388,6 +1500,7 @@ button {
     .now,
     .toolbox > .section,
     .own,
+    .so-far > .section,
     .game,
     .picks,
     .about-head {

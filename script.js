@@ -173,6 +173,46 @@ if (player) {
     });
 }
 
+/* Croi: the door under the pointer opens. Pointing at the rest of the project, or scrolling
+   to it on a touch screen, opens them one after another. */
+document.querySelectorAll('.doors').forEach((doors) => {
+    const project = doors.closest('.store, #croi');
+    const cuts = ['loose', 'regular', 'slim'];
+    let walk;
+
+    const open = (cut) => (doors.dataset.open = cut);
+    const next = () => open(cuts[(cuts.indexOf(doors.dataset.open) + 1) % cuts.length]);
+    const stop = () => clearInterval(walk);
+    const start = (rounds = Infinity) => {
+        stop();
+        if (still.matches) {
+            return;
+        }
+        next();
+        let left = rounds * cuts.length - 1;
+        walk = setInterval(() => (left-- > 0 ? next() : stop()), 1500);
+    };
+    const close = () => {
+        stop();
+        open('loose');
+    };
+
+    if (!matchMedia('(hover: hover)').matches) {
+        new IntersectionObserver(([entry]) => (entry.isIntersecting ? start(1) : close()), { threshold: 0.6 }).observe(doors);
+        return;
+    }
+
+    project.addEventListener('pointerenter', () => start());
+    project.addEventListener('pointerleave', close);
+    doors.addEventListener('pointerleave', () => project.matches(':hover') && start());
+    [...doors.children].forEach((door, index) =>
+        door.addEventListener('pointerenter', () => {
+            stop();
+            open(cuts[index]);
+        }),
+    );
+});
+
 /* Contact */
 const copyButton = document.querySelector('[data-copy]');
 if (copyButton && navigator.clipboard) {
