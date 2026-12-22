@@ -55,6 +55,7 @@
 
 .spine-game { --c: linear-gradient(#ffb52e 0 6px, #f0642f 0 12px, #d93a2b 0 18px, #2143b8 0); padding-top: 2.1rem; }
 .spine-croi { --c: #3a0a14; --on: #ffbfd0; font-family: "Anybody", sans-serif; font-stretch: 150%; font-size: 1.75rem; }
+.spine-dog { --c: linear-gradient(#1f5a47 78%, #f4b8b4 0); --on: #ffc27d; font-family: "Caprasimo", serif; font-size: 1.375rem; font-weight: 400; }
 .spine-crm { --c: linear-gradient(#c5d8ef 88%, #2b6354 0); --on: var(--iron); }
 .spine-erp { --c: repeating-linear-gradient(-45deg, #17181a 0 9px, #ffd02e 0 18px) 0 100% / 100% 2.2rem no-repeat, #ffd02e; --on: #17181a; }
 .spine-paint-shop { --c: linear-gradient(#ee6c4d 62%, #f8d9cf 0); --on: #3a1208; }
@@ -385,6 +386,105 @@
     display: block;
     width: 100%;
     height: auto;
+}
+
+/* Is My Dog OK?: three dogs, three answers */
+
+.band-dog {
+    background: #1f5a47;
+    color: #ffeed0;
+}
+
+.band-dog :focus-visible {
+    outline-color: #ffeed0;
+}
+
+.band-dog .button {
+    background: #ffeed0;
+    color: #1f5a47;
+}
+
+.band-dog .button:hover {
+    background: #ffc27d;
+}
+
+.band-dog .band-text h3 {
+    font-family: "Caprasimo", serif;
+    font-weight: 400;
+}
+
+.table {
+    overflow: hidden;
+    background: #153f32;
+    transition: background-color 0.35s;
+}
+
+.table[data-answer="now"] {
+    background: #b9201c;
+}
+
+.table-foods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem) 0;
+}
+
+.table-foods[hidden] {
+    display: none;
+}
+
+.table-foods button {
+    padding: 0.45rem 1rem 0.55rem;
+    border: 2px solid #ffeed0;
+    color: #ffeed0;
+    font-size: 1.125rem;
+    font-weight: 650;
+}
+
+.table-foods [aria-pressed="true"] {
+    background: #ffeed0;
+    color: #153f32;
+}
+
+.table-dogs {
+    display: grid;
+    overflow: hidden;
+    padding-top: 1.75rem;
+}
+
+.table-dogs img {
+    grid-area: 1 / 1;
+    display: block;
+    width: min(100%, 30rem);
+    height: auto;
+    margin-inline: auto;
+    transform: translateY(105%);
+    transition: transform 0.3s ease-in;
+}
+
+.table[data-answer="watch"] [data-dog="watch"],
+.table[data-answer="today"] [data-dog="today"],
+.table[data-answer="now"] [data-dog="now"] {
+    transform: none;
+    transition: transform 0.55s 0.28s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.table-answer {
+    min-height: 11.5rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    background: #f4b8b4;
+    color: #33170f;
+}
+
+.table[data-answer="now"] .table-answer {
+    background: #ffeed0;
+}
+
+.table-verdict {
+    margin-top: 0.6rem;
+    font: 400 clamp(2rem, 3.6vw, 3.25rem)/1.05 "Caprasimo", serif;
+    letter-spacing: -0.02em;
 }
 
 /* CRM: a business card, read by the bot and confirmed by the visitor */
@@ -1051,6 +1151,7 @@
     }
 
     .spine-game { --c: linear-gradient(90deg, #ffb52e 0 6px, #f0642f 0 12px, #d93a2b 0 18px, #2143b8 0); padding-left: 1.9rem; }
+    .spine-dog { --c: linear-gradient(90deg, #1f5a47 84%, #f4b8b4 0); }
     .spine-crm { --c: linear-gradient(90deg, #c5d8ef 90%, #2b6354 0); }
     .spine-erp { --c: repeating-linear-gradient(-45deg, #17181a 0 9px, #ffd02e 0 18px) 100% 0 / 2.2rem 100% no-repeat, #ffd02e; }
     .spine-paint-shop { --c: linear-gradient(90deg, #ee6c4d 66%, #f8d9cf 0); }

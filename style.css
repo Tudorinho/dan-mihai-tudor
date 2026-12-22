@@ -6,6 +6,13 @@
     font-display: swap;
 }
 
+/* The typeface of Is My Dog OK? */
+@font-face {
+    font-family: "Caprasimo";
+    src: url("assets/caprasimo.woff2") format("woff2");
+    font-display: swap;
+}
+
 /* The typeface of the Croi store. */
 @font-face {
     font-family: "Anybody";
@@ -582,6 +589,50 @@ button {
     width: 100%;
     height: auto;
     transition: transform 2.4s var(--ease);
+}
+
+/* The dog rests his chin on the edge of the panel, as he does on the table of his own site. */
+.dog {
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    background: #1f5a47;
+    color: #ffeed0;
+}
+
+.dog h3 {
+    font-family: "Caprasimo", serif;
+    font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.dog .button {
+    background: #ffeed0;
+    color: #1f5a47;
+}
+
+.dog .button:hover {
+    background: #ffc27d;
+}
+
+.dog-shot {
+    align-self: end;
+    overflow: hidden;
+    padding-top: 1.5rem;
+}
+
+.dog-shot img {
+    display: block;
+    width: 100%;
+    max-width: 38rem;
+    height: auto;
+    margin-inline: auto;
+    transform: translateY(9%);
+    transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.dog:has(:hover, :focus-visible) .dog-shot img {
+    transform: none;
 }
 
 .store {

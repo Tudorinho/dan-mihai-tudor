@@ -78,6 +78,30 @@ findAll('.stack').forEach((list) =>
     }
 }
 
+/* Is My Dog OK?: another food brings another dog to the table, with his own answer. */
+{
+    const table = find('.table');
+    const foods = find('.table-foods', table);
+    const answers = {
+        watch: ['Is my Labrador OK? He ate my homework, just a page.', 'Watch him'],
+        today: ['Is my Beagle OK? He ate dark chocolate, about 40 g. He weighs 12 kg.', 'Call your vet today'],
+        now: ['Is my Husky OK? He ate grapes.', 'Call now'],
+    };
+
+    foods.hidden = false;
+    foods.addEventListener('click', (event) => {
+        const chosen = event.target.closest('[data-eat]');
+        if (!chosen) {
+            return;
+        }
+        const [asked, verdict] = answers[chosen.dataset.eat];
+        table.dataset.answer = chosen.dataset.eat;
+        findAll('[data-eat]', foods).forEach((food) => food.setAttribute('aria-pressed', food === chosen));
+        find('.table-asked', table).textContent = asked;
+        find('.table-verdict', table).textContent = verdict;
+    });
+}
+
 /* CRM: the bot reads a business card, the visitor confirms, the contact is saved. */
 {
     const chat = find('.chat');
