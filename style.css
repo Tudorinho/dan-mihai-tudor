@@ -749,6 +749,15 @@ button {
     font-weight: 700;
 }
 
+.tech a {
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+    text-decoration-thickness: 1px;
+}
+
+.tech a:hover {
+    text-decoration-color: currentColor;
+}
+
 .tech {
     color: var(--verdigris);
     font-size: 1.0625rem;
@@ -773,7 +782,7 @@ button {
     margin-top: clamp(3.5rem, 7vw, 6rem);
 }
 
-.feature-turned {
+.feature:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
 
@@ -791,8 +800,11 @@ button {
     transition: transform 2.4s var(--ease);
 }
 
-.feature-turned .feature-shot {
+.feature:nth-of-type(even) .feature-shot {
     order: 1;
+}
+
+#croi .feature-shot {
     aspect-ratio: 1.12;
     background: #3a0a14;
 }
@@ -822,9 +834,12 @@ button {
 
 /* Skills */
 
-.skills-hint {
-    margin-top: 1rem;
-    color: var(--iron-soft);
+.skills-page {
+    padding-top: clamp(3rem, 7vw, 6rem);
+}
+
+.skills-page [id] {
+    scroll-margin-top: 6rem;
 }
 
 .skills {
@@ -834,14 +849,16 @@ button {
     margin-top: 2.5rem;
 }
 
-.skill-groups h3 {
+.skill-groups h2 {
+    letter-spacing: 0;
+    line-height: 1.4;
     margin-top: 1.75rem;
     color: var(--iron-soft);
     font-size: 1.125rem;
     font-weight: 550;
 }
 
-.skill-groups h3:first-child {
+.skill-groups h2:first-child {
     margin-top: 0;
 }
 
@@ -868,6 +885,22 @@ button {
 .skill-list button[aria-pressed="true"] {
     background-size: 100% 0.38em;
     font-weight: 650;
+}
+
+/* Stays in view while choosing skills further down. */
+.places {
+    position: sticky;
+    top: calc(var(--bar) + 1.5rem);
+    align-self: start;
+}
+
+.places a {
+    text-decoration-color: transparent;
+}
+
+.places a:hover,
+.places li[data-on] a {
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .places li {
@@ -1205,7 +1238,7 @@ button {
     }
 
     .store .game-text,
-    .feature-turned .feature-shot {
+    .feature:nth-of-type(even) .feature-shot {
         order: 0;
     }
 
@@ -1245,7 +1278,13 @@ button {
     }
 
     .places {
+        position: static;
+        margin-block: 0.75rem 1.5rem;
         padding-left: 1.5rem;
+    }
+
+    .places[data-active] li:not([data-on]) {
+        display: none;
     }
 
     .places li {
@@ -1263,14 +1302,17 @@ button {
         font-size: 1.0625rem;
     }
 
-    .bar nav {
-        gap: 1.1rem;
-    }
-
-    /* The name leads home too. */
-    .bar nav a:first-child {
+    /* Home leads to the same page as the name. */
+    .bar-name {
         display: none;
     }
+
+    .bar nav {
+        flex: 1;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
 }
 
 /* Too narrow for a readable sheet: the CV becomes a normal page. */

@@ -1,29 +1,44 @@
 'use strict';
 
-/* Skills: show where each one was used. */
+/* Skills: show where each one was used. A link such as skills/#react chooses it. */
 const places = document.querySelector('.places');
 if (places) {
-    const skillButtons = [...document.querySelectorAll('[data-skill]')].map((item) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = item.textContent;
-        button.setAttribute('aria-pressed', 'false');
-        button.addEventListener('click', () => showSkill(button));
-        item.replaceChildren(button);
-        return button;
-    });
+    const column = places.parentElement;
+    const narrow = matchMedia('(max-width: 56rem)');
+    const skills = [...document.querySelectorAll('[data-skill]')];
+    let chosen;
 
-    const showSkill = (chosen) => {
-        const used = chosen.parentElement.dataset.skill.split(' ');
-        skillButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === chosen)));
+    /* On small screens the projects sit right under the chosen skill's group. */
+    const placeProjects = () => (narrow.matches ? chosen.parentElement.after(places) : column.append(places));
+
+    const choose = (skill) => {
+        chosen = skill;
+        const used = skill.dataset.skill.split(' ');
+        skills.forEach((item) => item.firstChild.setAttribute('aria-pressed', String(item === skill)));
         places.dataset.active = '';
         places.querySelectorAll('[data-place]').forEach((place) => {
             place.toggleAttribute('data-on', used.includes(place.dataset.place));
         });
+        placeProjects();
     };
 
+    skills.forEach((skill) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = skill.textContent;
+        button.addEventListener('click', () => {
+            choose(skill);
+            history.replaceState(null, '', `#${skill.id}`);
+        });
+        skill.replaceChildren(button);
+    });
+
+    const linked = () => skills.find((skill) => `#${skill.id}` === location.hash);
+    addEventListener('hashchange', () => linked() && choose(linked()));
+    narrow.addEventListener('change', placeProjects);
+
     document.querySelector('.skills-hint').hidden = false;
-    showSkill(skillButtons.find((button) => button.textContent === 'Laravel'));
+    choose(linked() ?? document.getElementById('laravel'));
 }
 
 /* Game: play the game without leaving the page. Small screens open it directly. */

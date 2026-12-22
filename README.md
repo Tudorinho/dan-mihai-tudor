@@ -7,7 +7,8 @@ My personal site: who I am, what I build, and my CV.
 | Page | What is there |
 | --- | --- |
 | [Home](https://tudorinho.github.io/dan-mihai-tudor/) | A short introduction and a few chosen projects |
-| [Projects](https://tudorinho.github.io/dan-mihai-tudor/projects/) | Every project, and the skills behind them |
+| [Projects](https://tudorinho.github.io/dan-mihai-tudor/projects/) | Every project, and what it is built with |
+| [Skills](https://tudorinho.github.io/dan-mihai-tudor/skills/) | What I work with, and where I used it |
 | [About](https://tudorinho.github.io/dan-mihai-tudor/about/) | How I got here, from school to my current job |
 | [CV](https://tudorinho.github.io/dan-mihai-tudor/cv/) | A one-page CV that can be saved as PDF |
 
@@ -15,7 +16,7 @@ It is plain HTML, CSS and JavaScript, with no framework and no build step. GitHu
 
 - The opening shot moves in on the portrait with CSS alone, using container units to keep me in frame on any screen.
 - _Guess the Football Player_ can be played without leaving the page.
-- Choosing a skill on the projects page shows where I used it.
+- Projects and skills link to each other: a technology on a project opens that skill, and a skill shows its projects.
 - The CV is laid out as an A4 sheet measured in `em`, so the screen and the PDF show the same page. _Save as PDF_ prints it.
 
 All motion is switched off for visitors who prefer reduced motion, and the content does not depend on JavaScript.
@@ -28,6 +29,6 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
-After changing `style.css` or `script.js`, run `./version.sh` so that returning visitors get the new file instead of a cached one. The header and the footer are repeated in each page: change them in all four.
+After changing `style.css` or `script.js`, run `./version.sh` so that returning visitors get the new file instead of a cached one. The header and the footer are repeated in each page: change them in all five.
 
 The typeface is [Ysabeau Office](https://github.com/CatharsisFonts/Ysabeau), under the SIL Open Font License.

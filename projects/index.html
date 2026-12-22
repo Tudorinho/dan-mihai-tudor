@@ -15,8 +15,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=92add3cf">
-    <script src="../script.js?v=2d81a793" defer></script>
+    <link rel="stylesheet" href="../style.css?v=66bcfe58">
+    <script src="../script.js?v=a3ee0472" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
         <nav aria-label="Pages">
             <a href="../">Home</a>
             <a href="../projects/" aria-current="page">Projects</a>
+            <a href="../skills/">Skills</a>
             <a href="../about/">About</a>
             <a href="../cv/">CV</a>
         </nav>
@@ -35,7 +36,7 @@
         <div class="projects">
             <div class="section">
                 <h1 class="page-title">Projects</h1>
-                <p class="page-intro">The applications I work on at WebitFactory, two projects I made in my own time and three team projects from university.</p>
+                <p class="page-intro">The applications I work on at WebitFactory, two projects I made in my own time and three team projects from university. Choose a technology to see where else I used it.</p>
 
                 <h2 class="group-title">Personal projects</h2>
                 <article class="feature" id="game">
@@ -46,14 +47,14 @@
                         <h3>Guess the Football Player</h3>
                         <p>A daily football game. You have six guesses to find a mystery player, and then a coach rates every guess by how many of the 243 players it could rule out.</p>
                         <p>Laravel imports the players from Wikidata and exports a static site. The game itself runs in the browser, in React and TypeScript.</p>
-                        <p class="tech">Laravel, React, TypeScript, Tailwind CSS</p>
+                        <p class="tech"><a href="../skills/#laravel">Laravel</a>, <a href="../skills/#react">React</a>, <a href="../skills/#typescript">TypeScript</a>, <a href="../skills/#tailwind-css">Tailwind CSS</a></p>
                         <p class="feature-links">
                             <a class="button" href="https://tudorinho.github.io/guess-the-football-player/" target="_blank" rel="noopener" data-play>Play the game</a>
                             <a href="https://github.com/Tudorinho/guess-the-football-player" target="_blank" rel="noopener">Source code</a>
                         </p>
                     </div>
                 </article>
-                <article class="feature feature-turned" id="croi">
+                <article class="feature" id="croi">
                     <a class="feature-shot" href="https://tudorinho.github.io/croi/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                         <img src="../assets/croi.webp" width="1400" height="1250" loading="lazy" alt="">
                     </a>
@@ -62,7 +63,7 @@
                         <p>A demo clothing store with 53 products, search, filters, a bag and a checkout. The brand is invented and nothing is for sale.</p>
                         <p>“Croi” is Romanian for the cut of a garment. Every product is loose, regular or slim, and its name is set as wide or as narrow as its cut.</p>
                         <p>Next.js exports it as static pages, so it needs no server and no database. The bag stays in the visitor’s browser.</p>
-                        <p class="tech">Next.js, React, TypeScript, Tailwind CSS, Motion, Zustand</p>
+                        <p class="tech"><a href="../skills/#nextjs">Next.js</a>, <a href="../skills/#react">React</a>, <a href="../skills/#typescript">TypeScript</a>, <a href="../skills/#tailwind-css">Tailwind CSS</a>, Motion, Zustand</p>
                         <p class="feature-links">
                             <a class="button" href="https://tudorinho.github.io/croi/" target="_blank" rel="noopener">Visit the store</a>
                             <a href="https://github.com/Tudorinho/croi" target="_blank" rel="noopener">Source code</a>
@@ -83,119 +84,52 @@
                             <li><b>Assistant.</b> I wrote the first version of the chat that answers questions from the company’s own contacts, deals and activities.</li>
                             <li><b>Choice of provider.</b> Each company connects its own Gemini, OpenAI, Anthropic or OpenRouter key, and its AI features run on it.</li>
                         </ul>
-                        <p class="tech">Laravel, Livewire, Filament, PostgreSQL, Redis, Tailwind CSS</p>
+                        <p class="tech"><a href="../skills/#laravel">Laravel</a>, <a href="../skills/#livewire">Livewire</a>, <a href="../skills/#filament">Filament</a>, <a href="../skills/#postgresql">PostgreSQL</a>, <a href="../skills/#redis">Redis</a>, <a href="../skills/#tailwind-css">Tailwind CSS</a>, <a href="../skills/#telegram-bots">Telegram bots</a>, <a href="../skills/#ai-agents">AI agents</a></p>
                     </article>
                     <ul class="work-more">
                         <li id="erp">
                             <h3>ERP for manufacturers</h3>
                             <p>Covers stock, orders, purchasing and production. I built its AI assistant: it answers questions like “Which orders are late this week?” by calling tools I wrote, and links to each order. I also built the alerts for low stock and late orders, and worked on the import of materials and recipes from Excel.</p>
-                            <p class="tech">Laravel, Livewire, Filament, PostgreSQL, Gemini</p>
+                            <p class="tech"><a href="../skills/#laravel">Laravel</a>, <a href="../skills/#livewire">Livewire</a>, <a href="../skills/#filament">Filament</a>, <a href="../skills/#postgresql">PostgreSQL</a>, <a href="../skills/#gemini">Gemini</a>, <a href="../skills/#tool-calling">Tool calling</a></p>
                         </li>
                         <li id="paint-shop">
                             <h3>Paint shop</h3>
                             <p>An online shop rebuilt in Laravel from an old Yii and PHP codebase. I worked on the cart, checkout, discount codes, PDF invoices, admin panel and a calculator for how much paint a surface needs.</p>
-                            <p class="tech">Laravel, Filament, MySQL, JavaScript, Tailwind CSS</p>
+                            <p class="tech"><a href="../skills/#laravel">Laravel</a>, <a href="../skills/#filament">Filament</a>, <a href="../skills/#mysql">MySQL</a>, <a href="../skills/#javascript">JavaScript</a>, <a href="../skills/#tailwind-css">Tailwind CSS</a></p>
                         </li>
                         <li id="prices">
                             <h3>Price comparison site</h3>
                             <p>A web scraper finds products on many vendors’ websites and saves their prices. I worked on the scraping jobs and their history, and on the page where visitors filter, sort and compare offers.</p>
-                            <p class="tech">Laravel, React, TypeScript, Inertia, MongoDB, Tailwind CSS</p>
+                            <p class="tech"><a href="../skills/#laravel">Laravel</a>, <a href="../skills/#react">React</a>, <a href="../skills/#typescript">TypeScript</a>, <a href="../skills/#inertia">Inertia</a>, <a href="../skills/#mongodb">MongoDB</a>, <a href="../skills/#tailwind-css">Tailwind CSS</a>, <a href="../skills/#web-scraping">Web scraping</a></p>
                         </li>
                         <li id="internal">
                             <h3>Internal company application</h3>
                             <p>Covers projects, worklogs, leave, recruitment and invoices. I built the document library, with access rights for each group, and worked on the wiki, leave requests and the monthly leave report sent by email.</p>
-                            <p class="tech">Laravel, MySQL, JavaScript, Bootstrap</p>
+                            <p class="tech"><a href="../skills/#laravel">Laravel</a>, <a href="../skills/#mysql">MySQL</a>, <a href="../skills/#javascript">JavaScript</a>, <a href="../skills/#bootstrap">Bootstrap</a></p>
                         </li>
                     </ul>
                 </div>
 
                 <h2 class="group-title" id="university">Team projects from university</h2>
                 <ul class="team">
-                    <li>
+                    <li id="phonebase">
                         <h3><a href="https://github.com/Tudorinho/Proiect-Blockchain" target="_blank" rel="noopener">phoneBase</a></h3>
                         <p>A decentralised marketplace where phones are NFTs, bought and sold with the project’s own token. The site talks to the smart contracts through the visitor’s crypto wallet.</p>
-                        <p class="tech">Solidity, Hardhat, React, ethers.js</p>
+                        <p class="tech"><a href="../skills/#solidity">Solidity</a>, Hardhat, <a href="../skills/#react">React</a>, ethers.js</p>
                     </li>
-                    <li>
+                    <li id="e-shop">
                         <h3><a href="https://github.com/Tudorinho/e-Shop" target="_blank" rel="noopener">e-Shop</a></h3>
                         <p>A classifieds site made by a team of four. I designed and built the interface: home page, shop, profile, login and registration.</p>
-                        <p class="tech">HTML, CSS, JavaScript, with an ASP.NET Core back end</p>
+                        <p class="tech"><a href="../skills/#html-css">HTML and CSS</a>, <a href="../skills/#javascript">JavaScript</a>, with an ASP.NET Core back end</p>
                     </li>
-                    <li>
+                    <li id="lakers-petshop">
                         <h3><a href="https://github.com/Tudorinho/Lakers_Petshop" target="_blank" rel="noopener">Lakers Petshop</a></h3>
                         <p>A console application that manages the animals, customers and employees of a pet shop, made with a colleague. I built the menu, the database connection and a log of every operation.</p>
-                        <p class="tech">Java, MySQL</p>
+                        <p class="tech"><a href="../skills/#java">Java</a>, <a href="../skills/#mysql">MySQL</a></p>
                     </li>
                 </ul>
             </div>
         </div>
-
-        <section class="section" id="skills" aria-labelledby="skills-title">
-            <h2 id="skills-title">Skills behind them</h2>
-            <p class="skills-hint" hidden>Choose a skill to see where I have used it.</p>
-            <div class="skills">
-                <div class="skill-groups">
-                    <h3>Back end</h3>
-                    <ul class="skill-list">
-                        <li data-skill="crm erp shop prices internal meditatii game">PHP</li>
-                        <li data-skill="crm erp shop prices internal game">Laravel</li>
-                        <li data-skill="crm erp">Livewire</li>
-                        <li data-skill="crm erp shop">Filament</li>
-                        <li data-skill="petshop">Java</li>
-                        <li data-skill="phonebase">Solidity</li>
-                    </ul>
-                    <h3>Front end</h3>
-                    <ul class="skill-list">
-                        <li data-skill="crm shop internal phonebase eshop">JavaScript</li>
-                        <li data-skill="prices game croi">TypeScript</li>
-                        <li data-skill="prices game croi phonebase">React</li>
-                        <li data-skill="croi">Next.js</li>
-                        <li data-skill="prices">Inertia</li>
-                        <li data-skill="crm erp shop prices game croi">Tailwind CSS</li>
-                        <li data-skill="internal">Bootstrap</li>
-                        <li data-skill="crm shop prices internal eshop">HTML and CSS</li>
-                    </ul>
-                    <h3>Data</h3>
-                    <ul class="skill-list">
-                        <li data-skill="shop internal petshop">MySQL</li>
-                        <li data-skill="crm erp">PostgreSQL</li>
-                        <li data-skill="prices">MongoDB</li>
-                        <li data-skill="crm">Redis</li>
-                    </ul>
-                    <h3>AI</h3>
-                    <ul class="skill-list">
-                        <li data-skill="crm erp">Integrating AI agents into applications</li>
-                        <li data-skill="crm erp">Assistants on company data</li>
-                        <li data-skill="crm">Document reading</li>
-                        <li data-skill="erp">Tool calling</li>
-                        <li data-skill="crm erp">Gemini</li>
-                        <li data-skill="crm">OpenAI</li>
-                        <li data-skill="crm">Anthropic</li>
-                        <li data-skill="crm">OpenRouter</li>
-                    </ul>
-                    <h3>Integrations and automation</h3>
-                    <ul class="skill-list">
-                        <li data-skill="crm game">API integrations</li>
-                        <li data-skill="crm internal">Workflow automation</li>
-                        <li data-skill="crm">Telegram bots</li>
-                        <li data-skill="prices">Web scraping</li>
-                    </ul>
-                </div>
-                <ul class="places" aria-live="polite">
-                    <li data-place="crm"><strong>CRM platform</strong> <span>WebitFactory</span></li>
-                    <li data-place="erp"><strong>ERP for manufacturers</strong> <span>WebitFactory</span></li>
-                    <li data-place="shop"><strong>Paint shop</strong> <span>WebitFactory</span></li>
-                    <li data-place="prices"><strong>Price comparison site</strong> <span>WebitFactory</span></li>
-                    <li data-place="internal"><strong>Internal application</strong> <span>WebitFactory</span></li>
-                    <li data-place="meditatii"><strong>Meditatii.ro</strong> <span>internship</span></li>
-                    <li data-place="game"><strong>Guess the Football Player</strong> <span>personal project</span></li>
-                    <li data-place="croi"><strong>Croi</strong> <span>personal project</span></li>
-                    <li data-place="phonebase"><strong>phoneBase</strong> <span>university project</span></li>
-                    <li data-place="eshop"><strong>e-Shop</strong> <span>university project</span></li>
-                    <li data-place="petshop"><strong>Lakers Petshop</strong> <span>university project</span></li>
-                </ul>
-            </div>
-        </section>
     </main>
 
     <footer class="contact" id="contact" aria-labelledby="contact-title">
