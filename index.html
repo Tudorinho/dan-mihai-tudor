@@ -16,11 +16,10 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/dan-tudor.webp" as="image" type="image/webp">
-    <link rel="preload" href="assets/dan-me.webp" as="image" type="image/webp">
     <link rel="stylesheet" href="style.css?v=695cfc3b">
-    <link rel="stylesheet" href="home.css?v=5f7bfa79">
+    <link rel="stylesheet" href="home.css?v=d26bf0af">
     <script src="script.js?v=68cbf73c" defer></script>
-    <script src="home.js?v=165ddd53" defer></script>
+    <script src="home.js?v=b65711ff" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -38,15 +37,8 @@
 
     <main id="main">
         <section class="hero" aria-labelledby="name">
-            <div class="scene">
-                <img src="assets/dan-green.webp" width="1152" height="2048" alt="Dan standing in front of the wrought-iron gate of the Vittoriano monument in Rome">
-                <img class="lantern" src="assets/dan-tudor.webp" width="1152" height="2048" alt="">
-            </div>
-            <h1 id="name"><span>Dan-Mihai</span> <span>Tudor</span></h1>
-            <div class="scene scene-front" aria-hidden="true">
-                <img src="assets/dan-me.webp" width="1152" height="2048" alt="">
-            </div>
             <div class="hero-text">
+                <h1 id="name">Dan-Mihai <br>Tudor</h1>
                 <p class="hero-role">Full-stack developer in Bucharest, building web applications with Laravel at <a href="https://webitfactory.io/" target="_blank" rel="noopener">WebitFactory</a>.</p>
                 <p class="hero-links">
                     <a class="button" href="projects/">See my projects</a>
@@ -54,6 +46,9 @@
                     <a href="https://www.linkedin.com/in/dan-mihai-tudor-8baaa9282/" target="_blank" rel="noopener">LinkedIn</a>
                     <a href="https://github.com/Tudorinho" target="_blank" rel="noopener">GitHub</a>
                 </p>
+            </div>
+            <div class="hero-photo">
+                <img src="assets/dan-tudor.webp" width="1152" height="2048" fetchpriority="high" alt="Dan in front of the Vittoriano monument in Rome, by its wrought-iron gate">
             </div>
         </section>
 

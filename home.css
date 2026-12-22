@@ -1,159 +1,70 @@
 /* Home: the opening, what I do, and the work projects as books. */
 
-/* Opening. Three layers: the photo, the name, and me in front of the name. */
-
-@property --r {
-    syntax: "<length>";
-    inherits: true;
-    initial-value: 0px;
-}
+/* Opening: my name on the left, the photo from Rome up to the edge of the window. */
 
 .hero {
-    --size: clamp(5rem, min(21vw, 34svh), 22rem);
-    /* The photo starts right after the hyphen, whatever the size of the name. */
-    --split: calc(var(--edge) + var(--size) * 1.985);
+    --size: clamp(4rem, min(8.4vw, 17svh), 9rem);
     position: relative;
     display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    align-items: center;
     height: calc(100svh - var(--bar));
-    min-height: 36rem;
-    max-height: 66rem;
-    background: var(--sky);
-}
-
-.scene {
-    position: absolute;
-    inset: 0 0 0 var(--split);
-    overflow: hidden;
-    container-type: size;
-    background: #183830;
-}
-
-.scene img {
-    /* I am 28.85% of the photo's height, from 35.2% down, and 51.1% across. */
-    --tall: 80cqh;
-    --at: 50cqw;
-    /* Large enough to hold me at that height, and to reach both sides of the frame. */
-    --w: max(108cqw, var(--tall) / 0.2885 / 1.7778, var(--at) / 0.505);
-    --feet: 98cqh;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: var(--w);
-    max-width: none;
-    height: auto;
-    transform: translate(calc(var(--at) - var(--w) * 0.511), calc(var(--feet) - var(--w) * 1.7778 * 0.64));
-    translate: calc(var(--px, 0) * -9px) calc(var(--py, 0) * -4px);
-    transition: translate 0.5s ease-out;
-}
-
-.scene-front {
-    background: none;
-    pointer-events: none;
-}
-
-/* The real colours, in a circle that follows the pointer. */
-.scene .lantern {
-    --r: 0px;
-    mask-image: radial-gradient(circle at var(--x, 51%) var(--y, 45%), #000 calc(var(--r) * 0.72), transparent var(--r));
-    transition: --r 0.6s var(--ease), translate 0.5s ease-out;
-}
-
-.lantern[data-lit] {
-    --r: 10rem;
-}
-
-.lantern[data-lit="all"] {
-    --r: 110rem;
-    transition-duration: 1.2s, 0.5s;
-}
-
-.hero h1 {
-    position: relative;
-    padding-top: clamp(0.5rem, 3.4svh, 2.25rem);
-    font-size: var(--size);
-    font-weight: 750;
-    line-height: 0.84;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-    pointer-events: none;
-}
-
-/* Dark on the sky, light on the photo. */
-.hero h1 span {
-    display: block;
-    padding: 0.02em 0 0.1em calc(var(--edge) - 0.05em);
-    margin-bottom: -0.12em;
-    background: linear-gradient(90deg, var(--iron) var(--split), #d6e5f7 0);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    min-height: 34rem;
+    max-height: 64rem;
+    background: var(--tint);
 }
 
 .hero-text {
-    position: relative;
-    width: var(--split);
-    margin-top: auto;
-    padding: 1.5rem 2rem clamp(1.75rem, 5svh, 3.5rem) var(--edge);
+    /* As wide as the name, with some air before the photo. */
+    flex: none;
+    width: calc(var(--edge) + var(--size) * 4.75);
+    padding: 2rem 1.5rem 2rem var(--edge);
+}
+
+.hero h1 {
+    font-size: var(--size);
+    font-weight: 750;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
 }
 
 .hero-role {
-    max-width: 30ch;
-    font-size: clamp(1.25rem, min(1.75vw, 2.9svh), 1.75rem);
+    max-width: 27ch;
+    margin-top: clamp(1.25rem, 3.5svh, 2.25rem);
+    font-size: clamp(1.25rem, min(1.9vw, 3.2svh), 1.75rem);
     line-height: 1.35;
     text-wrap: pretty;
 }
 
 .hero .hero-links {
-    margin-top: clamp(1rem, 2.6svh, 1.75rem);
+    margin-top: clamp(1.25rem, 3.5svh, 2.25rem);
 }
 
-/* It opens on the photo in its real colours. They drain away and the name comes up behind me. */
+.hero-photo {
+    flex: 1;
+    align-self: stretch;
+    overflow: hidden;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 26%;
+}
+
+/* The camera starts on me and pulls back until the monument is in the frame. */
 @media (prefers-reduced-motion: no-preference) {
-    .lantern {
-        animation: drain 1.7s 0.45s cubic-bezier(0.7, 0, 0.25, 1) backwards;
-    }
-
-    .hero h1 span {
-        animation: rise 1.25s 0.75s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
-    }
-
-    .hero h1 span + span {
-        animation-delay: 0.92s;
-    }
-
-    .hero-text > * {
-        animation: come-in 0.8s 1.35s var(--ease) backwards;
-    }
-
-    .hero-text > * + * {
-        animation-delay: 1.5s;
+    .hero-photo img {
+        transform-origin: 51% 58%;
+        animation: pull-back 2.2s 0.2s var(--camera) backwards;
     }
 }
 
-@keyframes drain {
+@keyframes pull-back {
     from {
-        --r: 110rem;
-    }
-}
-
-@keyframes rise {
-    from {
-        clip-path: inset(0 0 100% 0);
-        font-weight: 200;
-        transform: translateY(85%);
-    }
-
-    to {
-        clip-path: inset(-10% 0 -10% 0);
-    }
-}
-
-@keyframes come-in {
-    from {
-        opacity: 0;
-        transform: translateY(1.25rem);
+        transform: scale(2.1);
     }
 }
 
@@ -644,8 +555,8 @@
     }
 }
 
-/* Low laptop screens: the links stay on one line. */
-@media (min-width: 56.01rem) and (max-height: 50rem) {
+/* Low or narrow laptop screens: the links stay on one line. */
+@media (min-width: 56.01rem) and (max-height: 50rem), (min-width: 56.01rem) and (max-width: 85rem) {
     .hero-text {
         padding-right: 0.5rem;
     }
@@ -661,52 +572,42 @@
 }
 
 @media (max-width: 56rem) {
-    /* The photo fills the screen, with the words on a panel over it. */
+    /* The words first, then the photo from edge to edge. */
     .hero {
-        --split: 0%;
-        --size: clamp(4rem, 21.2vw, 11rem);
-        height: calc(100svh - var(--bar));
-        min-height: 37rem;
-        max-height: 60rem;
-        background: #183830;
-    }
-
-    .scene img {
-        --tall: 78cqh;
-        --at: max(68cqw, 100cqw - 13rem);
-        --feet: 88cqh;
-    }
-
-    .hero h1 {
-        padding-top: 1rem;
+        --size: clamp(3.5rem, 17vw, 8rem);
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        min-height: calc(100svh - var(--bar));
+        max-height: none;
     }
 
     .hero-text {
         width: auto;
-        padding: 1.25rem var(--edge) 1.5rem;
-        background: var(--sky);
+        padding: 1.75rem var(--edge) 2rem;
     }
 
     .hero-role {
-        max-width: 34ch;
-        font-size: clamp(1.1875rem, 5.2vw, 1.5rem);
-        line-height: 1.32;
+        max-width: 30ch;
     }
 
     .hero .hero-links {
         gap: 0.65rem 1.4rem;
-        margin-top: 0.9rem;
+    }
+
+    .hero-photo {
+        flex: 1 0 min(100vw, 40rem);
+        position: relative;
+    }
+
+    .hero-photo img {
+        position: absolute;
+        inset: 0;
+        object-position: 50% 36%;
     }
 
     .papers {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* A phone held sideways: placed by my head, because my feet do not fit. */
-@media (max-width: 56rem) and (orientation: landscape) {
-    .scene img {
-        --feet: calc(11cqh + var(--w) * 0.5129);
     }
 }
 

@@ -14,7 +14,7 @@ My personal site: who I am, what I build, and my CV.
 
 It is plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Pages serves the `main` branch as it is.
 
-- The home page opens in three layers: the photo, my name, and me cut out in front of it. The pointer brings back the real colours of the photo.
+- The home page opens close on me in Rome, then pulls back until the monument behind me is in the frame.
 - _What I do_ starts as papers on a desk and becomes an application.
 - _Guess the Football Player_ can be played without leaving the page.
 - Pointing at _Croi_ opens the three doors of the store, one for each cut, in the same typeface as in the store.
