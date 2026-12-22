@@ -540,6 +540,17 @@ button {
     margin-top: 1rem;
 }
 
+.uses {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 36rem;
+    margin-block: 0.6rem 1rem;
+}
+
+.uses b {
+    font-weight: 700;
+}
+
 .work-more {
     display: grid;
     align-content: start;
@@ -644,6 +655,7 @@ button {
 }
 
 .skill-list button {
+    text-align: left;
     background: linear-gradient(var(--sky), var(--sky)) 0 88% / 0 0.38em no-repeat;
     font-weight: 450;
     transition: background-size 0.45s var(--ease), font-weight 0.3s;
@@ -860,6 +872,16 @@ button {
 
 .where {
     font-weight: 600;
+}
+
+/* The role and the employer share a line. */
+.what h3,
+.where {
+    display: inline;
+}
+
+.what h3::after {
+    content: ", ";
 }
 
 .where + p {

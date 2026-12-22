@@ -15,7 +15,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=065639f7">
+    <link rel="stylesheet" href="../style.css?v=97e911e8">
     <script src="../script.js?v=2d81a793" defer></script>
 </head>
 <body>
@@ -59,10 +59,21 @@
                         <h3>CRM and invoicing platform</h3>
                         <p>A modular, multi-tenant application. I worked mostly on invoicing and on the modules for construction companies: building sites, planning, procurement, stock, timesheets and quality checks.</p>
                         <p>I built integrations with e‑Factura (Romania’s national e‑invoicing system), SmartBill, The Marketer, WhatsApp and Telegram. Slow tasks run in background queues.</p>
-                        <p>I also integrate AI into the application itself. One example is scanning business cards: someone sends a photo of a card to a Telegram bot, an AI agent reads the text and sorts it into name, company, phone and email, and once the person confirms, the contact is saved in the CRM.</p>
+                        <p>I also integrate AI into the application itself:</p>
+                        <ul class="uses">
+                            <li><b>Business cards.</b> Someone sends a photo of a card to a Telegram bot. An AI agent reads the text and sorts it into name, company, phone and email. Once the person confirms, the contact is saved in the CRM.</li>
+                            <li><b>Email attachments.</b> For construction companies, AI reads each attached document and suggests its type, building site and dates. A person checks the suggestion before it is saved.</li>
+                            <li><b>Assistant.</b> I wrote the first version of the chat that answers questions from the company’s own contacts, deals and activities.</li>
+                            <li><b>Choice of provider.</b> Each company connects its own Gemini, OpenAI, Anthropic or OpenRouter key, and its AI features run on it.</li>
+                        </ul>
                         <p class="tech">Laravel, Livewire, Filament, PostgreSQL, Redis, Tailwind CSS</p>
                     </article>
                     <ul class="work-more">
+                        <li id="erp">
+                            <h3>ERP for manufacturers</h3>
+                            <p>Covers stock, orders, purchasing and production. I built its AI assistant: it answers questions like “Which orders are late this week?” by calling tools I wrote, and links to each order. I also built the alerts for low stock and late orders, and worked on the import of materials and recipes from Excel.</p>
+                            <p class="tech">Laravel, Livewire, Filament, PostgreSQL, Gemini</p>
+                        </li>
                         <li id="paint-shop">
                             <h3>Paint shop</h3>
                             <p>An online shop rebuilt in Laravel from an old Yii and PHP codebase. I worked on the cart, checkout, discount codes, PDF invoices, admin panel and a calculator for how much paint a surface needs.</p>
@@ -109,10 +120,10 @@
                 <div class="skill-groups">
                     <h3>Back end</h3>
                     <ul class="skill-list">
-                        <li data-skill="crm shop prices internal meditatii game">PHP</li>
-                        <li data-skill="crm shop prices internal game">Laravel</li>
-                        <li data-skill="crm">Livewire</li>
-                        <li data-skill="crm shop">Filament</li>
+                        <li data-skill="crm erp shop prices internal meditatii game">PHP</li>
+                        <li data-skill="crm erp shop prices internal game">Laravel</li>
+                        <li data-skill="crm erp">Livewire</li>
+                        <li data-skill="crm erp shop">Filament</li>
                         <li data-skill="petshop">Java</li>
                         <li data-skill="phonebase">Solidity</li>
                     </ul>
@@ -122,20 +133,27 @@
                         <li data-skill="prices game">TypeScript</li>
                         <li data-skill="prices game phonebase">React</li>
                         <li data-skill="prices">Inertia</li>
-                        <li data-skill="crm shop prices game">Tailwind CSS</li>
+                        <li data-skill="crm erp shop prices game">Tailwind CSS</li>
                         <li data-skill="internal">Bootstrap</li>
                         <li data-skill="crm shop prices internal eshop">HTML and CSS</li>
                     </ul>
                     <h3>Data</h3>
                     <ul class="skill-list">
                         <li data-skill="shop internal petshop">MySQL</li>
-                        <li data-skill="crm">PostgreSQL</li>
+                        <li data-skill="crm erp">PostgreSQL</li>
                         <li data-skill="prices">MongoDB</li>
                         <li data-skill="crm">Redis</li>
                     </ul>
                     <h3>AI</h3>
                     <ul class="skill-list">
-                        <li data-skill="crm">Integrating AI agents into applications</li>
+                        <li data-skill="crm erp">Integrating AI agents into applications</li>
+                        <li data-skill="crm erp">Assistants on company data</li>
+                        <li data-skill="crm">Document reading</li>
+                        <li data-skill="erp">Tool calling</li>
+                        <li data-skill="crm erp">Gemini</li>
+                        <li data-skill="crm">OpenAI</li>
+                        <li data-skill="crm">Anthropic</li>
+                        <li data-skill="crm">OpenRouter</li>
                     </ul>
                     <h3>Integrations and automation</h3>
                     <ul class="skill-list">
@@ -147,6 +165,7 @@
                 </div>
                 <ul class="places" aria-live="polite">
                     <li data-place="crm"><strong>CRM platform</strong> <span>WebitFactory</span></li>
+                    <li data-place="erp"><strong>ERP for manufacturers</strong> <span>WebitFactory</span></li>
                     <li data-place="shop"><strong>Paint shop</strong> <span>WebitFactory</span></li>
                     <li data-place="prices"><strong>Price comparison site</strong> <span>WebitFactory</span></li>
                     <li data-place="internal"><strong>Internal application</strong> <span>WebitFactory</span></li>
