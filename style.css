@@ -21,6 +21,14 @@
     font-display: swap;
 }
 
+/* The typeface of Kick Snare Repeat. */
+@font-face {
+    font-family: "Saira Semi Condensed";
+    src: url("assets/saira-semi-condensed.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
 /* The typeface of the Croi store. */
 @font-face {
     font-family: "Anybody";
@@ -568,6 +576,87 @@ button {
 .pc-shot span:hover,
 .pc:not(:has(.pc-shot span:hover)) .pc-shot span:nth-child(4) {
     flex-grow: 2.2;
+}
+
+/* Kick Snare Repeat: a corner of the machine. Pointing at it plays the lit pads, step by step. */
+.beat {
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    overflow: hidden;
+    padding-right: 0;
+    background: #86daee;
+    color: #06293a;
+}
+
+.beat :focus-visible {
+    outline-color: #06293a;
+}
+
+.beat h3 {
+    font-family: "Saira Semi Condensed", sans-serif;
+    font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.beat .button {
+    background: #06293a;
+    color: #fff;
+}
+
+.beat .button:hover {
+    background: #22748c;
+}
+
+.beat-shot {
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: clamp(0.45rem, 0.8vw, 0.7rem);
+    overflow: hidden;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    margin-right: -3.5rem;
+    padding: clamp(1.25rem, 2.2vw, 2rem) 0 0 clamp(1.25rem, 2.2vw, 2rem);
+    border-radius: 34px 0 0;
+    background: #f58220;
+    box-shadow: inset 4px 4px 0 #ffffff66;
+}
+
+.beat-shot i {
+    height: clamp(3.25rem, 5.6vw, 5rem);
+    border-radius: 12px;
+    background: var(--glow, #4a2436);
+    box-shadow: inset 0 2px 0 #7d4a60, 0 5px 0 #27101b;
+}
+
+.beat-shot [class] {
+    box-shadow: inset 0 0 14px #fff, 0 0 18px var(--glow), 0 5px 0 #a8400a;
+}
+
+.beat-shot i:nth-last-child(-n + 8) {
+    margin-bottom: -1rem;
+}
+
+.pad-kick { --glow: #fff4d6; }
+.pad-snare { --glow: #ffe14d; }
+.pad-hat { --glow: #6fe7da; }
+.pad-perc { --glow: #ff9cc0; }
+
+.beat:has(:hover, :focus-visible) .beat-shot [class] {
+    animation: strike 1.6s calc(var(--i) * 0.2s) infinite;
+}
+
+@keyframes strike {
+    0% {
+        transform: translateY(5px) scale(0.94);
+        filter: brightness(1.12);
+    }
+
+    14% {
+        transform: none;
+        filter: none;
+    }
 }
 
 /* Croi: the doors of the store's first page, laid over a screenshot without them. They open as they do
@@ -1325,6 +1414,14 @@ button {
     .pc-shot b {
         height: 8rem;
         padding: 0.75rem 0.6rem;
+    }
+
+    .beat {
+        padding-right: clamp(1.5rem, 4vw, 4rem);
+    }
+
+    .beat-shot {
+        margin: 2rem calc(clamp(1.5rem, 4vw, 4rem) * -1 - 2rem) 0 0;
     }
 
     .about-intro {

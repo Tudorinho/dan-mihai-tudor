@@ -139,6 +139,131 @@ findAll('.stack').forEach((list) =>
     });
 }
 
+/* Kick Snare Repeat: the drums of four genres. The site itself has a Rust engine; here the browser makes the sounds. */
+{
+    const box = find('.beatbox');
+    const genres = find('.beatbox-genres', box);
+    const rows = findAll('.beatbox-pads div', box).map((row) => findAll('button', row));
+    const playButton = find('[data-beat-play]', box);
+    const patterns = {
+        pop: { bpm: 100, drums: ['x------xx-------', '----x-------x---', 'x-x-x-x-x-x-x-x-'], tip: ['Start from the simplest beat.', 'Kick on one and three, snare on two and four. Build on that.'] },
+        trap: { bpm: 140, drums: ['x-----x---x-----', '--------x-------', 'x-x-x-x-x-x-x-x-'], tip: ['The snare lands once.', 'One snare on the third beat makes 140 BPM feel half as fast.'] },
+        reggaeton: { bpm: 94, drums: ['x---x---x---x---', '---x--x----x--x-', 'x---x---x---x---'], tip: ['Learn the dembow.', 'A steady kick with snares falling between the beats. This rhythm is the genre.'] },
+        house: { bpm: 124, drums: ['x---x---x---x---', '----x-------x---', '--x---x---x---x-'], tip: ['Four kicks, evenly spaced.', 'One on every beat. Everything else hangs on them.'] },
+    };
+    let { bpm } = patterns.pop;
+    let audio;
+    let noise;
+    let timer;
+    let step;
+    let nextTime;
+
+    const fade = (time, volume, length) => {
+        const gain = new GainNode(audio, { gain: volume });
+        gain.gain.setValueAtTime(volume, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + length);
+        gain.connect(audio.destination);
+        return gain;
+    };
+    const tone = (time, from, to, volume, length) => {
+        const wave = new OscillatorNode(audio, { frequency: from });
+        wave.frequency.setValueAtTime(from, time);
+        wave.frequency.exponentialRampToValueAtTime(to, time + 0.07);
+        wave.connect(fade(time, volume, length));
+        wave.start(time);
+        wave.stop(time + length);
+    };
+    const hiss = (time, frequency, volume, length) => {
+        const source = new AudioBufferSourceNode(audio, { buffer: noise });
+        source.connect(new BiquadFilterNode(audio, { type: 'highpass', frequency })).connect(fade(time, volume, length));
+        source.start(time, Math.random() * 0.5);
+        source.stop(time + length);
+    };
+    const drums = [
+        (time) => tone(time, 190, 48, 0.8, 0.3),
+        (time) => {
+            hiss(time, 1400, 0.35, 0.16);
+            tone(time, 240, 170, 0.25, 0.1);
+        },
+        (time) => hiss(time, 8000, 0.14, 0.05),
+    ];
+
+    const show = (now) => rows.forEach((row) => row.forEach((pad, index) => pad.toggleAttribute('data-now', index === now)));
+    /* Sounds are booked slightly ahead, because timers are not precise enough for rhythm. */
+    const schedule = () => {
+        while (nextTime < audio.currentTime + 0.12) {
+            const now = step;
+            rows.forEach((row, drum) => row[now].getAttribute('aria-pressed') === 'true' && drums[drum](nextTime));
+            setTimeout(() => timer && show(now), (nextTime - audio.currentTime) * 1000);
+            nextTime += 15 / bpm;
+            step = (step + 1) % 16;
+        }
+    };
+    const stop = () => {
+        clearInterval(timer);
+        timer = undefined;
+        show();
+        playButton.textContent = 'Play';
+    };
+    const play = async () => {
+        if (!audio) {
+            audio = new AudioContext();
+            noise = new AudioBuffer({ length: audio.sampleRate, sampleRate: audio.sampleRate });
+            noise.getChannelData(0).forEach((_, index, data) => (data[index] = Math.random() * 2 - 1));
+        }
+        playButton.textContent = 'Stop';
+        timer = setInterval(() => {}, 1000);
+        const mine = timer;
+        await audio.resume();
+        clearInterval(mine);
+        if (timer !== mine) {
+            return;
+        }
+        step = 0;
+        nextTime = audio.currentTime + 0.05;
+        timer = setInterval(schedule, 25);
+        schedule();
+    };
+
+    rows.flat().forEach((pad) => {
+        pad.disabled = false;
+        pad.addEventListener('click', () => pad.setAttribute('aria-pressed', pad.getAttribute('aria-pressed') !== 'true'));
+    });
+    /* Tab moves between the drums, the arrows move along one. */
+    rows.forEach((row) =>
+        row.forEach((pad, index) => {
+            pad.tabIndex = index ? -1 : 0;
+            pad.addEventListener('keydown', ({ key }) => {
+                const target = row[index + ({ ArrowRight: 1, ArrowLeft: -1 }[key] ?? 0)];
+                if (target && target !== pad) {
+                    pad.tabIndex = -1;
+                    target.tabIndex = 0;
+                    target.focus();
+                }
+            });
+        }),
+    );
+
+    genres.hidden = false;
+    genres.addEventListener('click', (event) => {
+        const chosen = event.target.closest('[data-genre]');
+        if (!chosen) {
+            return;
+        }
+        const { genre } = chosen.dataset;
+        const [title, text] = patterns[genre].tip;
+        ({ bpm } = patterns[genre]);
+        box.dataset.genre = genre;
+        findAll('[data-genre]', genres).forEach((button) => button.setAttribute('aria-pressed', button === chosen));
+        rows.forEach((row, drum) => row.forEach((pad, index) => pad.setAttribute('aria-pressed', patterns[genre].drums[drum][index] === 'x')));
+        find('[role="status"]', box).replaceChildren(make('b', '', title), ` ${text}`);
+    });
+    if (window.AudioContext) {
+        playButton.hidden = false;
+        playButton.addEventListener('click', () => (timer ? stop() : play()));
+    }
+}
+
 /* CRM: the bot reads a business card, the visitor confirms, the contact is saved. */
 {
     const chat = find('.chat');

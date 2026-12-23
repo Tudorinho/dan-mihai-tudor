@@ -57,6 +57,7 @@
 .spine-croi { --c: #3a0a14; --on: #ffbfd0; font-family: "Anybody", sans-serif; font-stretch: 150%; font-size: 1.75rem; }
 .spine-dog { --c: linear-gradient(#1f5a47 78%, #f4b8b4 0); --on: #ffc27d; font-family: "Caprasimo", serif; font-size: 1.375rem; font-weight: 400; }
 .spine-pc { --c: linear-gradient(#ffc629 72%, #ff6652 0 81%, #58b947 0 90%, #1d1246 0); --on: #1d1246; font-family: "Gabarito", sans-serif; font-weight: 900; }
+.spine-beat { --c: linear-gradient(#86daee 70%, #fff4d6 0 77.5%, #ffe14d 0 85%, #6fe7da 0 92.5%, #ff9cc0 0); --on: #06293a; font-family: "Saira Semi Condensed", sans-serif; }
 .spine-crm { --c: linear-gradient(#c5d8ef 88%, #2b6354 0); --on: var(--iron); }
 .spine-erp { --c: repeating-linear-gradient(-45deg, #17181a 0 9px, #ffd02e 0 18px) 0 100% / 100% 2.2rem no-repeat, #ffd02e; --on: #17181a; }
 .spine-paint-shop { --c: linear-gradient(#ee6c4d 62%, #f8d9cf 0); --on: #3a1208; }
@@ -608,6 +609,122 @@
 .parts-why {
     max-width: 34rem;
     margin-top: 0.5rem;
+}
+
+/* Kick Snare Repeat: the drums of a genre. The plastic changes with it, as on the site. */
+
+.band-beat {
+    background: #86daee;
+    color: #06293a;
+}
+
+.band-beat :focus-visible {
+    outline-color: #06293a;
+}
+
+.band-beat .band-text .button {
+    background: #06293a;
+    color: #fff;
+}
+
+.band-beat .band-text .button:hover {
+    background: #22748c;
+}
+
+.band-beat .band-text h3 {
+    font-family: "Saira Semi Condensed", sans-serif;
+}
+
+.beatbox {
+    --shell: #4fb3cc;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    border-radius: 30px 30px 64px;
+    background: var(--shell);
+    transition: background-color 0.4s;
+}
+
+.beatbox[data-genre="trap"] { --shell: #f58220; }
+.beatbox[data-genre="reggaeton"] { --shell: #ff8474; }
+.beatbox[data-genre="house"] { --shell: #f7d531; }
+
+.beatbox-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.beatbox-genres[hidden] {
+    display: none;
+}
+
+.beatbox-genres button {
+    padding: 0.45rem 1rem 0.5rem;
+    border: 2px solid #06293a;
+    border-radius: 10px;
+    font-size: 1.125rem;
+    font-weight: 650;
+}
+
+.beatbox-genres [aria-pressed="true"] {
+    background: #06293a;
+    color: #fff;
+}
+
+.beatbox-pads {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.beatbox-pads div {
+    display: grid;
+    grid-template-columns: 3.6rem repeat(16, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.beatbox-pads b {
+    font-size: 1.0625rem;
+}
+
+.beatbox-pads button {
+    height: 2.9rem;
+    border-radius: 7px;
+    background: #4a2436;
+    box-shadow: 0 3px 0 #27101b;
+}
+
+.beatbox-pads [aria-pressed="true"] {
+    background: var(--glow);
+    box-shadow: inset 0 0 8px #fff, 0 3px 0 #0006;
+}
+
+.beatbox-pads div:nth-child(1) { --glow: #fff4d6; }
+.beatbox-pads div:nth-child(2) { --glow: #ffe14d; }
+.beatbox-pads div:nth-child(3) { --glow: #6fe7da; }
+
+.beatbox-pads [data-now] {
+    outline: 3px solid #06293a;
+    outline-offset: 1px;
+}
+
+.beatbox-foot {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.beatbox-foot p {
+    min-height: 4.5em;
+    max-width: 28rem;
+}
+
+.beatbox .demo-button {
+    min-width: 6.5rem;
+    margin-right: 0.75rem;
+    border-radius: 10px;
 }
 
 /* CRM: a business card, read by the bot and confirmed by the visitor */
@@ -1276,6 +1393,7 @@
     .spine-game { --c: linear-gradient(90deg, #ffb52e 0 6px, #f0642f 0 12px, #d93a2b 0 18px, #2143b8 0); padding-left: 1.9rem; }
     .spine-dog { --c: linear-gradient(90deg, #1f5a47 84%, #f4b8b4 0); }
     .spine-pc { --c: linear-gradient(90deg, #ffc629 76%, #ff6652 0 84%, #58b947 0 92%, #1d1246 0); }
+    .spine-beat { --c: linear-gradient(90deg, #86daee 76%, #fff4d6 0 82%, #ffe14d 0 88%, #6fe7da 0 94%, #ff9cc0 0); }
     .spine-crm { --c: linear-gradient(90deg, #c5d8ef 90%, #2b6354 0); }
     .spine-erp { --c: repeating-linear-gradient(-45deg, #17181a 0 9px, #ffd02e 0 18px) 100% 0 / 2.2rem 100% no-repeat, #ffd02e; }
     .spine-paint-shop { --c: linear-gradient(90deg, #ee6c4d 66%, #f8d9cf 0); }
@@ -1294,6 +1412,24 @@
 }
 
 @media (max-width: 40rem) {
+    .beatbox-pads div {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .beatbox-pads b {
+        grid-column: 1 / -1;
+    }
+
+    .beatbox-foot {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .beatbox-foot p {
+        min-height: 6em;
+    }
+
     .guesses span {
         min-height: 3rem;
         font-size: 0.875rem;
