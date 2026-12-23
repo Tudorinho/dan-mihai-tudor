@@ -56,6 +56,7 @@
 .spine-game { --c: linear-gradient(#ffb52e 0 6px, #f0642f 0 12px, #d93a2b 0 18px, #2143b8 0); padding-top: 2.1rem; }
 .spine-croi { --c: #3a0a14; --on: #ffbfd0; font-family: "Anybody", sans-serif; font-stretch: 150%; font-size: 1.75rem; }
 .spine-dog { --c: linear-gradient(#1f5a47 78%, #f4b8b4 0); --on: #ffc27d; font-family: "Caprasimo", serif; font-size: 1.375rem; font-weight: 400; }
+.spine-pc { --c: linear-gradient(#ffc629 72%, #ff6652 0 81%, #58b947 0 90%, #1d1246 0); --on: #1d1246; font-family: "Gabarito", sans-serif; font-weight: 900; }
 .spine-crm { --c: linear-gradient(#c5d8ef 88%, #2b6354 0); --on: var(--iron); }
 .spine-erp { --c: repeating-linear-gradient(-45deg, #17181a 0 9px, #ffd02e 0 18px) 0 100% / 100% 2.2rem no-repeat, #ffd02e; --on: #17181a; }
 .spine-paint-shop { --c: linear-gradient(#ee6c4d 62%, #f8d9cf 0); --on: #3a1208; }
@@ -485,6 +486,128 @@
     margin-top: 0.6rem;
     font: 400 clamp(2rem, 3.6vw, 3.25rem)/1.05 "Caprasimo", serif;
     letter-spacing: -0.02em;
+}
+
+/* What PC Do I Need?: the same band of colour as on the site, and as long as the PC is dear */
+
+.band-pc {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    background: #ffc629;
+    color: #1d1246;
+}
+
+.band-pc .band-text {
+    order: 1;
+}
+
+.band-pc :focus-visible {
+    outline-color: #1d1246;
+}
+
+.band-pc .button {
+    background: #1d1246;
+    color: #fff;
+}
+
+.band-pc .button:hover {
+    background: #6a43e0;
+}
+
+.band-pc .band-text h3 {
+    font-family: "Gabarito", sans-serif;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.parts {
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    background: #fff;
+    font-family: "Gabarito", sans-serif;
+}
+
+.parts-goals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.parts-goals[hidden] {
+    display: none;
+}
+
+.parts-goals button {
+    padding: 0.5rem 1rem;
+    border: 2px solid #1d1246;
+    font: 700 1.125rem/1.2 "Gabarito", sans-serif;
+}
+
+.parts-goals [aria-pressed="true"] {
+    background: #1d1246;
+    color: #fff;
+}
+
+/* One unit of width is one leu. The dearest of the three PCs fills the line. */
+.parts-band {
+    --most: 20400;
+    display: flex;
+    height: clamp(12rem, 20vw, 17rem);
+}
+
+.parts-band span {
+    flex: none;
+    container-type: inline-size;
+    overflow: hidden;
+    width: calc(var(--lei) / var(--most) * 100%);
+    background: var(--c);
+    color: var(--on, #1d1246);
+    transition: width 0.7s var(--ease);
+}
+
+.parts-band b {
+    display: block;
+    height: 100%;
+    padding: 0.75rem 0.4rem;
+    font-size: 1.125rem;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+/* Too narrow for its name. */
+@container (max-width: 1.6rem) {
+    .parts-band b {
+        visibility: hidden;
+    }
+}
+
+.part-cpu { --c: #ffc629; }
+.part-gpu { --c: #ff6652; }
+.part-ram { --c: #58b947; }
+.part-board { --c: #1d1246; --on: #fff; }
+.part-ssd { --c: #8ad4ff; }
+.part-cooler { --c: #d9d4ee; }
+.part-psu { --c: #6a43e0; --on: #fff; }
+.part-case { --c: #ffb3c7; }
+
+.parts-answer {
+    min-height: 8.75rem;
+    margin-top: 1.25rem;
+}
+
+.parts-total {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.parts-why {
+    max-width: 34rem;
+    margin-top: 0.5rem;
 }
 
 /* CRM: a business card, read by the bot and confirmed by the visitor */
@@ -1152,6 +1275,7 @@
 
     .spine-game { --c: linear-gradient(90deg, #ffb52e 0 6px, #f0642f 0 12px, #d93a2b 0 18px, #2143b8 0); padding-left: 1.9rem; }
     .spine-dog { --c: linear-gradient(90deg, #1f5a47 84%, #f4b8b4 0); }
+    .spine-pc { --c: linear-gradient(90deg, #ffc629 76%, #ff6652 0 84%, #58b947 0 92%, #1d1246 0); }
     .spine-crm { --c: linear-gradient(90deg, #c5d8ef 90%, #2b6354 0); }
     .spine-erp { --c: repeating-linear-gradient(-45deg, #17181a 0 9px, #ffd02e 0 18px) 100% 0 / 2.2rem 100% no-repeat, #ffd02e; }
     .spine-paint-shop { --c: linear-gradient(90deg, #ee6c4d 66%, #f8d9cf 0); }

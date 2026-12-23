@@ -102,6 +102,43 @@ findAll('.stack').forEach((list) =>
     });
 }
 
+/* What PC Do I Need?: another goal, another PC. The parts and prices are what the site gave on 23 December 2026. */
+{
+    const demo = find('.parts');
+    const goals = find('.parts-goals', demo);
+    const slots = ['cpu', 'gpu', 'ram', 'board', 'ssd', 'cooler', 'psu', 'case'];
+    const builds = {
+        minecraft: {
+            lei: [1050, 0, 1700, 719, 780, 120, 345, 280],
+            total: 'About 5,000 lei',
+            why: 'A Ryzen 5 8600G, and no graphics card. The graphics inside the processor should be enough, at 1080p.',
+        },
+        apex: {
+            lei: [1040, 3000, 3200, 719, 780, 120, 345, 280],
+            total: 'About 9,500 lei',
+            why: 'A Ryzen 5 9600X and a GeForce RTX 5060. In a published test, that card ran Apex at 281 fps, at 1080p.',
+        },
+        cyberpunk: {
+            lei: [1779, 12000, 3200, 719, 1850, 120, 460, 280],
+            total: 'About 20,400 lei',
+            why: 'A Ryzen 7 7800X3D and a GeForce RTX 5080, the only card on the list proven to reach it at 1440p.',
+        },
+    };
+
+    goals.hidden = false;
+    goals.addEventListener('click', (event) => {
+        const chosen = event.target.closest('[data-goal]');
+        if (!chosen) {
+            return;
+        }
+        const { lei, total, why } = builds[chosen.dataset.goal];
+        findAll('[data-goal]', goals).forEach((goal) => goal.setAttribute('aria-pressed', goal === chosen));
+        slots.forEach((slot, index) => find(`[data-part="${slot}"]`, demo).style.setProperty('--lei', lei[index]));
+        find('.parts-total', demo).textContent = total;
+        find('.parts-why', demo).textContent = why;
+    });
+}
+
 /* CRM: the bot reads a business card, the visitor confirms, the contact is saved. */
 {
     const chat = find('.chat');

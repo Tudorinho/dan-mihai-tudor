@@ -13,6 +13,14 @@
     font-display: swap;
 }
 
+/* The typeface of What PC Do I Need? */
+@font-face {
+    font-family: "Gabarito";
+    src: url("assets/gabarito.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+
 /* The typeface of the Croi store. */
 @font-face {
     font-family: "Anybody";
@@ -493,6 +501,73 @@ button {
 
 .store .button {
     color: #3a0a14;
+}
+
+/* What PC Do I Need?: the panels of its second question. As on the site, the one you point at opens. */
+.pc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    padding-right: 0;
+    background: #ffc629;
+    color: #1d1246;
+}
+
+.pc :focus-visible {
+    outline-color: #1d1246;
+}
+
+.pc h3 {
+    font-family: "Gabarito", sans-serif;
+    font-size: clamp(2.5rem, 4.6vw, 3.875rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.pc .button {
+    background: #1d1246;
+    color: #fff;
+}
+
+.pc .button:hover {
+    background: #6a43e0;
+}
+
+.pc-shot {
+    display: flex;
+    min-height: 25rem;
+    font: 900 clamp(1rem, 1.35vw, 1.25rem)/1 "Gabarito", sans-serif;
+    text-decoration: none;
+}
+
+.pc-shot span {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--c);
+    color: var(--on);
+    transition: flex-grow 0.6s var(--ease);
+}
+
+.pc-shot svg {
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+}
+
+.pc-shot b {
+    height: 9.5rem;
+    padding: 1rem 0.75rem;
+    font-weight: 900;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+}
+
+.pc-shot span:hover,
+.pc:not(:has(.pc-shot span:hover)) .pc-shot span:nth-child(4) {
+    flex-grow: 2.2;
 }
 
 /* Croi: the doors of the store's first page, laid over a screenshot without them. They open as they do
@@ -1236,6 +1311,20 @@ button {
 
     .store .game-text {
         order: 0;
+    }
+
+    .pc {
+        padding-right: clamp(1.5rem, 4vw, 4rem);
+    }
+
+    .pc-shot {
+        min-height: 19rem;
+        margin: 2rem calc(clamp(1.5rem, 4vw, 4rem) * -1) 0;
+    }
+
+    .pc-shot b {
+        height: 8rem;
+        padding: 0.75rem 0.6rem;
     }
 
     .about-intro {
