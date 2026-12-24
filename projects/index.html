@@ -16,7 +16,7 @@
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css?v=e8973782">
-    <link rel="stylesheet" href="../projects.css?v=1f54f27d">
+    <link rel="stylesheet" href="../projects.css?v=f772234f">
     <script src="../script.js?v=68cbf73c" defer></script>
     <script src="../projects.js?v=f6d182b4" defer></script>
 </head>
@@ -63,7 +63,7 @@
         <article class="band band-game" id="game" aria-labelledby="game-title">
             <div class="band-text">
                 <h3 id="game-title">Guess the Football Player</h3>
-                <p>A daily football game. You have six guesses to find a mystery player, and then a coach rates every guess by how many of the 243 players it could rule out.</p>
+                <p>A daily football game. You have six guesses to find the mystery player, one of 243. At the end, a coach shows how many players each guess ruled out, and whether there was a better one.</p>
                 <p>Laravel imports the players from Wikidata and exports a static site. The game itself runs in the browser, in React and TypeScript.</p>
                 <ul class="stack" aria-label="Built with">
                         <li><a href="../skills/#laravel"><svg class="logo" aria-hidden="true"><use href="../assets/logos.svg#laravel"/></svg>Laravel</a></li>
@@ -77,7 +77,7 @@
                 </p>
             </div>
             <div class="demo board">
-                <p class="board-title">You found him in 4</p>
+                <p class="board-title">You found him in 4 guesses</p>
                 <ol class="guesses" aria-label="A finished game: four guesses, compared with the mystery player">
                         <li><b>Mikel Merino</b><span class="no" style="--i: 0">ESP<i>✕</i></span><span class="no" style="--i: 1">Premier League<i>✕</i></span><span class="no" style="--i: 2">Arsenal<i>✕</i></span><span class="no" style="--i: 3">MF<i>✕</i></span><span class="near" style="--i: 4">30<i>close</i></span></li>
                         <li><b>Julián Alvarez</b><span class="yes" style="--i: 6">ARG<i>✓</i></span><span class="no" style="--i: 7">La Liga<i>✕</i></span><span class="no" style="--i: 8">Atlético Madrid<i>✕</i></span><span class="yes" style="--i: 9">FW<i>✓</i></span><span class="no" style="--i: 10">26<i>✕</i></span></li>
